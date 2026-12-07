@@ -106,7 +106,7 @@
 const $ = (id) => document.getElementById(id);
 const cv = $('cv'), ctx = cv.getContext('2d'), vid = $('vid'), ov = $('ov'), octx = ov.getContext('2d');
 const sm = document.createElement('canvas'), sctx = sm.getContext('2d', { willReadFrequently: true });
-const STABLE = 6;        // frame stabil berturut-turut sebelum ambil otomatis
+const STABLE = 4;        // skor stabil yang dibutuhkan sebelum ambil otomatis (satu frame goyang hanya mengurangi skor, tidak mereset)
 const DETECT_W = 512;    // lebar gambar untuk deteksi live (lebih kecil = lebih ringan)
 const INTERVAL = 150;    // ms antar deteksi
 let KEY = Array(50).fill(''), badgeOn = true;
@@ -951,8 +951,8 @@ function loop() {
       octx.beginPath(); q.forEach((p, i) => (i ? octx.lineTo(p.x, p.y) : octx.moveTo(p.x, p.y))); octx.closePath();
       octx.strokeStyle = '#00e676'; octx.lineWidth = 3; octx.stroke();
       octx.fillStyle = 'rgba(0,230,118,.12)'; octx.fill();
-      const still = prev && q.every((p, i) => Math.hypot(p.x - prev[i].x, p.y - prev[i].y) < sw * 0.015);
-      stable = still ? stable + 1 : 0; prev = q;
+      const still = prev && q.every((p, i) => Math.hypot(p.x - prev[i].x, p.y - prev[i].y) < sw * 0.03);
+      stable = still ? stable + 1 : (prev ? Math.max(0, stable - 1) : 0); prev = q;
       if (stable) $('hint').textContent = 'Tahan sebentar...';
     } else { stable = 0; prev = null; $('hint').textContent = why || 'Arahkan kamera ke lembar.'; }
     $('bar').style.width = Math.min(100, stable / STABLE * 100) + '%';
