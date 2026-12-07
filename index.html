@@ -9,7 +9,7 @@
 <body>
 <div id="msg" role="status" aria-live="polite"></div>
 <main id="home">
-  <header class="bar"><div class="brandbox"><b class="brand">Ngoreksi LJK</b><small class="by">by angonrasa</small></div><button id="clsChip" class="chip" aria-label="Ganti kelas atau ujian"><small id="clsLbl">Kelas 1</small><span><span id="exLbl">Ujian 1</span> ▾</span></button></header>
+  <header class="bar"><div class="brandbox"><b class="brand">Ngoreksi LJK</b><small class="by">by angonrasa</small></div><button id="clsChip" class="chip" aria-label="Ganti kelas atau ujian"><small id="clsLbl">Kelas 7</small><span><span id="exLbl">ASAS</span> ▾</span></button></header>
   <section class="steps">
     <button id="keyBtn" class="card"><i class="step">1</i><span class="ct"><b>Kunci jawaban</b><small id="kVal">0/50</small></span><em id="kGo" class="go">Isi ›</em></button>
   </section>
@@ -27,17 +27,18 @@
   <header class="bar"><button id="rback" class="btn sm">‹ Kembali</button><button id="del" class="btn dng sm"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Hapus hasil ini</button></header>
   <div id="sum"></div>
   <details id="dAns" class="acc"><summary>Lihat semua jawaban</summary><p class="khelp">Ketuk kotak soal untuk mengoreksi jawabannya.</p><div id="grid"></div></details>
-  <details id="dPhoto" class="acc hide"><summary>Lihat foto lembar</summary><canvas id="cv" class="hide"></canvas></details>
+  <details id="dPhoto" class="acc hide"><summary>Lihat foto lembar</summary><p class="khelp" style="margin-top:0">Ketuk foto untuk memperbesar. Lingkaran hijau = benar, merah = salah, putih = kunci yang benar.</p><canvas id="cv" class="hide"></canvas></details>
   <footer class="dock"><button id="done" class="btn">Selesai</button><button id="next" class="btn pri"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Scan lembar berikut</button></footer>
 </main>
 <div id="keypanel" role="dialog" aria-modal="true" aria-label="Kunci jawaban">
-  <div id="khead"><b id="kcount">Kunci jawaban</b><span id="kprog"></span><div class="pbar"><i id="kfill"></i></div></div>
+  <div id="khead"><b id="kcount">Kunci jawaban</b><span id="kprog"></span><span id="kwarn" class="kwarn hide"></span><div class="pbar"><i id="kfill"></i></div></div>
   <div id="kbody">
     <button id="kcopy" class="btn blk"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg>Salin kunci dari ujian lain</button>
+    <div class="kset"><div><small>Jumlah soal</small><button id="setN" class="btn sm blk" aria-label="Ubah jumlah soal">50</button></div><div><small>Pilihan jawaban</small><div class="seg" role="group" aria-label="Pilihan jawaban"><button id="o4">A–D</button><button id="o5">A–E</button></div></div></div>
     <p class="khelp">Ketuk huruf jawaban yang benar untuk tiap soal. Ketuk lagi untuk membatalkan. Soal yang dibiarkan kosong tidak dinilai.</p>
     <div id="klist"></div>
     <details><summary>Cara lain mengisi kunci</summary>
-      <textarea id="kpaste" rows="2" placeholder="Contoh: ABCDEABCDE... (50 huruf)"></textarea>
+      <textarea id="kpaste" rows="2" placeholder="Contoh: ABCDEABCDE..."></textarea>
       <button id="kpasteok" class="btn blk">Pakai teks ini</button>
     </details>
     <button id="kclear" class="btn dng blk"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Hapus semua kunci</button>
@@ -46,8 +47,12 @@
 </div>
 <div id="listpanel" role="dialog" aria-modal="true" aria-label="Hasil dan nilai">
   <div id="lhead"><button id="clsBtn" class="btn sm">Kelas ▾</button><button id="lok" class="btn sm">Tutup</button></div>
-  <div id="lacts"><button id="xlsBtn" class="btn pri blk"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Unduh nilai (Excel)</button><button id="rosBtn" class="btn blk" style="margin-top:10px">Daftar siswa</button></div>
+  <div id="lacts"><button id="xlsBtn" class="btn pri blk"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Unduh nilai (Excel)</button><button id="anBtn" class="btn blk" style="margin-top:10px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Analisis soal</button><button id="rosBtn" class="btn blk" style="margin-top:10px">Daftar siswa</button></div>
   <div id="lbody"></div>
+</div>
+<div id="anpanel" role="dialog" aria-modal="true" aria-label="Analisis soal">
+  <div id="ahead"><b>Analisis soal</b><button id="aok" class="btn sm">Tutup</button></div>
+  <div id="abody"></div>
 </div>
 <div id="clspanel" role="dialog" aria-modal="true" aria-label="Kelas dan ujian">
   <div id="chead"><b>Kelas &amp; ujian</b><button id="cok" class="btn sm">Tutup</button></div>
@@ -72,7 +77,7 @@
 <div id="bkpanel" role="dialog" aria-modal="true" aria-label="Cadangan data">
   <div id="bhead"><b>Cadangan data</b><button id="bkok" class="btn sm">Tutup</button></div>
   <div id="bbody">
-    <p class="khelp">Semua data (kelas, ujian, kunci, hasil scan, daftar siswa) tersimpan di browser HP ini saja. Kalau data browser dihapus, atau alamat/port app berubah, data hilang. Simpan cadangan ke file secara berkala.</p>
+    <p class="khelp">Semua data (kelas, ujian, kunci, hasil scan, daftar siswa) tersimpan di browser HP ini saja. Kalau data browser dihapus, atau alamat/port app berubah, data hilang. Simpan cadangan ke file secara berkala. Foto lembar disimpan terpisah dan tidak ikut file cadangan.</p>
     <p id="bkInfo" class="lstat"></p>
     <button id="bkExp" class="btn pri blk"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Simpan cadangan (file JSON)</button>
     <label class="btn blk" id="bkImpL"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V9M7 13l5-5 5 5M5 4h14"/></svg>Pulihkan dari file cadangan<input id="bkImp" type="file" accept=".json,application/json"></label>
@@ -104,9 +109,10 @@ const DETECT_W = 512;    // lebar gambar untuk deteksi live (lebih kecil = lebih
 const INTERVAL = 150;    // ms antar deteksi
 let KEY = Array(50).fill(''), badgeOn = true;
 let SESSION = [];        // hasil scan di kelas yang aktif (disimpan di localStorage)
-let CLS = { cur: 'k1', list: [{ id: 'k1', name: 'Kelas 1', ex: [{ id: 'u1', name: 'Ujian 1' }], xc: 'u1' }] };  // kelas -> daftar ujian (xc = ujian aktif)
+let CLS = { cur: 'k1', list: [{ id: 'k1', name: 'Kelas 7', ex: [{ id: 'u1', name: 'ASAS' }], xc: 'u1' }] };  // kelas -> daftar ujian (xc = ujian aktif)
 let ROSTER = {};         // daftar siswa kelas aktif: { nomor: nama }
 let editing = -1;
+let PV = null;           // tampilan foto lembar yang sedang dibuka (foto baru, atau thumbnail dari IndexedDB)
 let SEQ = true; try { SEQ = localStorage.getItem('omrSeq') !== '0'; } catch (e) {}   // mode berurutan: kamera tetap hidup setelah tiap lembar
 let seqN = 0, rearm = false, capQ = null, noQ = 0, flashT = 0, flashRes = null;
 let live = false, busy = false, stream = null, prev = null, stable = 0, last = null, shot = null, gbuf = null;
@@ -143,21 +149,33 @@ function loadKey() {
     if (v) KEY = Array.from({ length: 50 }, (_, i) => ('ABCDE'.includes(v[i]) ? v[i] : ''));
   } catch (e) {}
 }
-const keyCount = () => KEY.filter(Boolean).length;
+/* pengaturan per ujian: jumlah soal (n, 1-50) dan pilihan jawaban (o, 4 = A-D, 5 = A-E). Default 50 soal, A-E. */
+const exN = (x) => { const n = Math.floor(+(x || curEx()).n); return n >= 1 && n <= 50 ? n : 50; };
+const exO = (x) => ((x || curEx()).o === 4 ? 4 : 5);
+const NQ = () => exN(), OPTS = () => 'ABCDE'.slice(0, exO());
+const keyOk = (i) => i < NQ() && !!KEY[i] && OPTS().includes(KEY[i]);   // kunci yang ikut dinilai
+const keyCount = () => KEY.filter((k, i) => keyOk(i)).length;
+const keyMiss = () => { const m = []; for (let i = 0; i < NQ(); i++) if (!keyOk(i)) m.push(i + 1); return m; };
+const missTxt = (m) => 'no. ' + m.slice(0, 8).join(', ') + (m.length > 8 ? ', dst (' + m.length + ' soal)' : '');
 function updKeyUI() {
+  const N = NQ(), kc = keyCount(), mi = keyMiss(), badO = KEY.filter((k, i) => i < N && k && !OPTS().includes(k)).length;
   $('kcount').textContent = 'Kunci ' + curName() + ' · ' + exName();
-  $('kprog').textContent = keyCount() + ' dari 50 soal terisi';
-  $('kfill').style.width = keyCount() * 2 + '%';
+  $('kprog').textContent = kc + ' dari ' + N + ' soal terisi';
+  $('kfill').style.width = Math.round(kc / N * 100) + '%';
+  const kw = $('kwarn');
+  kw.textContent = badO ? badO + ' kunci memakai huruf di luar pilihan ' + OPTS()[0] + '–' + OPTS()[OPTS().length - 1] + ', ketuk ulang kuncinya' : (mi.length && kc ? 'Belum berkunci: ' + missTxt(mi) : '');
+  kw.classList.toggle('hide', !kw.textContent);
+  $('setN').textContent = N + ' soal'; $('o4').classList.toggle('on', exO() === 4); $('o5').classList.toggle('on', exO() === 5);
+  $('kpaste').placeholder = 'Contoh: ' + OPTS().repeat(4).slice(0, 10) + '… (' + N + ' huruf)';
   renderHome();
-  document.querySelectorAll('#klist .kq').forEach((row, i) => row.classList.toggle('done', !!KEY[i]));
-  document.querySelectorAll('#klist .kq').forEach((row, i) => row.querySelectorAll('button').forEach((b, j) => b.classList.toggle('on', KEY[i] === 'ABCDE'[j])));
+  document.querySelectorAll('#klist .kq').forEach((row, i) => { row.classList.toggle('done', !!KEY[i] && OPTS().includes(KEY[i])); row.querySelectorAll('button').forEach((b, j) => b.classList.toggle('on', KEY[i] === 'ABCDE'[j])); });
 }
 function buildKey() {
   const l = $('klist'); l.innerHTML = '';
-  for (let i = 0; i < 50; i++) {
+  for (let i = 0; i < NQ(); i++) {
     const row = document.createElement('div'); row.className = 'kq';
     row.innerHTML = '<b>' + (i + 1) + '</b>';
-    [...'ABCDE'].forEach((ch) => {
+    [...OPTS()].forEach((ch) => {
       const b = document.createElement('button'); b.textContent = ch;
       b.onclick = () => { KEY[i] = KEY[i] === ch ? '' : ch; saveKey(); updKeyUI(); };
       row.appendChild(b);
@@ -166,6 +184,12 @@ function buildKey() {
   }
   updKeyUI();
 }
+$('setN').onclick = async () => {
+  const v = await askText('Jumlah soal ujian', 'Isi 1 sampai 50. Soal di luar jumlah ini tidak dibaca dan tidak dinilai. Kunci yang sudah diisi tidak dihapus.', String(NQ()), 'Simpan', (t) => (/^\d{1,2}$/.test(t) && +t >= 1 && +t <= 50 ? '' : 'Isi angka 1 sampai 50.'));
+  if (v === null) return;
+  curEx().n = +v; saveMeta(); buildKey(); if (last) show(); renderList();
+};
+[4, 5].forEach((o) => { $('o' + o).onclick = () => { if (exO() === o) return; curEx().o = o; saveMeta(); buildKey(); if (last) show(); renderList(); }; });
 function openKey() { if (!history.state || history.state.v !== 'key') history.pushState({ v: 'key' }, ''); $('keypanel').style.display = 'flex'; }
 function closeKey() { $('keypanel').style.display = 'none'; if (last) show(); }
 $('keyBtn').onclick = openKey;
@@ -174,24 +198,26 @@ $('kclear').onclick = async () => {
   if (!keyCount()) return;
   if (await sure('Hapus semua kunci?', 'Kunci jawaban ' + curName() + ' · ' + exName() + ' dikosongkan. Tidak bisa dikembalikan.')) { KEY = Array(50).fill(''); saveKey(); updKeyUI(); }
 };
-const keyN = (v) => (v ? [...v].filter((ch) => 'ABCDE'.includes(ch)).length : 0);
+const keyN = (v, x) => (v ? [...v].filter((ch, i) => i < exN(x) && 'ABCDE'.slice(0, exO(x)).includes(ch)).length : 0);
 $('kcopy').onclick = async () => {
   const o = [];
   CLS.list.forEach((c) => c.ex.forEach((x) => {
     if (c.id === CLS.cur && x.id === curEx().id) return;
-    let n = 0; try { n = keyN(localStorage.getItem('omrKey3:' + c.id + ':' + x.id)); } catch (e) {}
+    let n = 0; try { n = keyN(localStorage.getItem('omrKey3:' + c.id + ':' + x.id), x); } catch (e) {}
     if (n) o.push({ c, x, n });
   }));
   if (!o.length) { msg('Belum ada ujian lain yang punya kunci.', true); return; }
   const v = await ask('Salin kunci dari…', 'Pilih ujian sumber.' + (keyCount() ? ' Kunci ' + curName() + ' · ' + exName() + ' yang sekarang akan ditimpa.' : ''),
-    o.map((e, i) => ({ t: e.c.name + ' · ' + e.x.name + ' (' + e.n + '/50)', v: i })).concat([{ t: 'Batal', v: -1 }]));
+    o.map((e, i) => ({ t: e.c.name + ' · ' + e.x.name + ' (' + e.n + '/' + exN(e.x) + ')', v: i })).concat([{ t: 'Batal', v: -1 }]));
   if (typeof v !== 'number' || v < 0) return;
   const src = localStorage.getItem('omrKey3:' + o[v].c.id + ':' + o[v].x.id) || '';
-  KEY = Array.from({ length: 50 }, (_, i) => ('ABCDE'.includes(src[i]) ? src[i] : '')); saveKey(); updKeyUI();
+  KEY = Array.from({ length: 50 }, (_, i) => ('ABCDE'.includes(src[i]) ? src[i] : '')); curEx().n = exN(o[v].x); curEx().o = exO(o[v].x); saveMeta(); saveKey(); buildKey();
 };
 $('kpasteok').onclick = () => {
-  const t = $('kpaste').value.toUpperCase().replace(/[^A-E]/g, '');
-  KEY = Array.from({ length: 50 }, (_, i) => t[i] || ''); saveKey(); updKeyUI(); $('kpaste').value = '';
+  const t = $('kpaste').value.toUpperCase().replace(new RegExp('[^' + OPTS() + ']', 'g'), '');
+  if (!t) { msg('Tidak ada huruf ' + OPTS()[0] + '–' + OPTS()[OPTS().length - 1] + ' di teks itu.', true); return; }
+  KEY = Array.from({ length: 50 }, (_, i) => (i < NQ() ? t[i] || '' : KEY[i])); saveKey(); updKeyUI(); $('kpaste').value = '';
+  if (t.length !== NQ()) msg(t.length + ' huruf terbaca, jumlah soal ' + NQ() + '.', t.length < NQ());
 };
 
 /* ---- sesi: simpan tiap hasil scan, bisa dilihat & dikoreksi lagi ---- */
@@ -211,8 +237,8 @@ function loadMeta() {
   // MIGRASI dari versi 1 (kunci & hasil per kelas): tiap kelas jadi punya "Ujian 1" berisi kunci dan hasil lamanya.
   // Data lama tidak dihapus (jadi cadangan), data baru hanya ditulis kalau belum ada.
   let old = null; try { old = JSON.parse(localStorage.getItem('omrMeta1')); } catch (e) {}
-  if (!(old && old.list && old.list.length)) old = { cur: 'k1', list: [{ id: 'k1', name: 'Kelas 1' }] };
-  CLS = { cur: old.list.some((c) => c.id === old.cur) ? old.cur : old.list[0].id, list: old.list.map((c) => ({ id: c.id, name: c.name, ex: [{ id: 'u1', name: 'Ujian 1' }], xc: 'u1' })) };
+  if (!(old && old.list && old.list.length)) old = { cur: 'k1', list: [{ id: 'k1', name: 'Kelas 7' }] };
+  CLS = { cur: old.list.some((c) => c.id === old.cur) ? old.cur : old.list[0].id, list: old.list.map((c) => ({ id: c.id, name: c.name, ex: [{ id: 'u1', name: 'ASAS' }], xc: 'u1' })) };
   try {
     CLS.list.forEach((c) => {
       let k = localStorage.getItem('omrKey2:' + c.id), ss = localStorage.getItem('omrSess:' + c.id);
@@ -234,19 +260,19 @@ const rosCount = () => Object.keys(ROSTER).length;
 const rosterName = (id) => (id.includes('?') ? '' : ROSTER[String(parseInt(id, 10))] || '');
 const pad5 = (n) => String(n).padStart(5, '0');
 function saveSession() {
-  lsSet(sessKey(), JSON.stringify(SESSION.map((e) => ({ i: e.id, a: e.answers.join(''), f: e.flags.map((x) => FC[x] || 'o').join(''), t: e.t }))));
+  lsSet(sessKey(), JSON.stringify(SESSION.map((e) => ({ i: e.id, a: e.answers.join(''), f: e.flags.map((x) => FC[x] || 'o').join(''), t: e.t, p: e.p }))));
   updListBtn();
 }
 function loadSession() {
   try {
     const v = JSON.parse(localStorage.getItem(sessKey()) || '[]');
-    SESSION = v.map((o) => ({ id: o.i, answers: o.a.split(''), flags: o.f.split('').map((x) => FR[x] || 'ok'), t: o.t }));
+    SESSION = v.map((o) => ({ id: o.i, answers: o.a.split(''), flags: o.f.split('').map((x) => FR[x] || 'ok'), t: o.t, p: o.p }));
   } catch (e) { SESSION = []; }
 }
 function updListBtn() { renderHome(); }
 function renderHome() {
   $('clsLbl').textContent = curName(); $('exLbl').textContent = exName();
-  const n = keyCount(); $('kVal').textContent = n ? n + ' dari 50 soal terisi' : 'Belum diisi. Isi dulu sebelum scan';
+  const n = keyCount(); $('kVal').textContent = n ? n + ' dari ' + NQ() + ' soal terisi' + (n < NQ() ? ' · ' + (NQ() - n) + ' belum' : '') : 'Belum diisi. Isi dulu sebelum scan';
   $('keyBtn').classList.toggle('need', !n); $('kGo').textContent = n ? 'Ubah ›' : 'Isi ›';
   $('rVal').textContent = SESSION.length ? SESSION.length + ' lembar sudah di-scan' : 'Belum ada lembar di-scan';
   const L = SESSION[SESSION.length - 1];
@@ -256,12 +282,78 @@ function renderHome() {
 }
 function tally(r) {
   let benar = 0, nk = 0, kosong = 0;
-  r.answers.forEach((a, i) => { const k = KEY[i]; if (k) { nk++; if (a === k) benar++; else if (a === '-') kosong++; } });
+  r.answers.forEach((a, i) => { if (!keyOk(i)) return; const k = KEY[i]; nk++; if (a === k) benar++; else if (a === '-') kosong++; });
   return { benar, nk, kosong, salah: nk - benar - kosong };   // jawaban ganda dihitung salah
 }
 const nilaiE = (e) => { const t = tally(e); return t.nk ? Math.round(t.benar / t.nk * 1000) / 10 : null; };   // 0-100, 1 desimal
 const fmt = (n) => String(n).replace('.', ',');
+const gandaN = (e) => e.flags.filter((f, i) => i < NQ() && f === 'ganda').length;
 const isDup = (e) => !e.id.includes('?') && SESSION.some((o) => o !== e && o.id === e.id);
+
+/* ---- foto lembar: thumbnail JPEG di IndexedDB (kunci = kelas:ujian:id), supaya hasil bisa dicek lagi ke foto ---- */
+let _pdb = null;
+function pdb() {
+  if (!_pdb) _pdb = new Promise((res) => {
+    try {
+      const rq = indexedDB.open('omrPhotos', 1);
+      rq.onupgradeneeded = () => rq.result.createObjectStore('p');
+      rq.onsuccess = () => res(rq.result); rq.onerror = () => res(null); rq.onblocked = () => res(null);
+    } catch (e) { res(null); }
+  });
+  return _pdb;
+}
+async function ptx(mode, fn) {
+  const db = await pdb(); if (!db) return null;
+  return new Promise((res) => {
+    try { const tx = db.transaction('p', mode); let out = null; const rq = fn(tx.objectStore('p')); if (rq) rq.onsuccess = () => { out = rq.result; }; tx.oncomplete = () => res(mode === 'readonly' ? out : true); tx.onerror = tx.onabort = () => res(null); }
+    catch (e) { res(null); }
+  });
+}
+const pput = (k, v) => ptx('readwrite', (st) => st.put(v, k));
+const pget = (k) => ptx('readonly', (st) => st.get(k));
+const pdel = (k) => ptx('readwrite', (st) => st.delete(k));
+const pdelPrefix = (pre) => ptx('readwrite', (st) => st.delete(IDBKeyRange.bound(pre, pre + '\uffff')));
+const pkey = (pid) => CLS.cur + ':' + curEx().id + ':' + pid;
+function cropOf(quad, W, H) {   // area lembar (4 pojok + sedikit margin)
+  const xs = quad.map((p) => p.x), ys = quad.map((p) => p.y), qw = Math.max(...xs) - Math.min(...xs), qh = Math.max(...ys) - Math.min(...ys), px = qw * 0.06, py = qh * 0.06;
+  const bx = Math.max(0, Math.floor(Math.min(...xs) - px)), by = Math.max(0, Math.floor(Math.min(...ys) - py));
+  return { bx, by, bw: Math.min(W, Math.ceil(Math.max(...xs) + px)) - bx, bh: Math.min(H, Math.ceil(Math.max(...ys) + py)) - by };
+}
+function freshPV(c, r) { const k = cropOf(r.quad, c.width, c.height); return { r, src: c, sx: k.bx, sy: k.by, sw: k.bw, sh: k.bh, dw: k.bw, dh: k.bh, bx: k.bx, by: k.by, s: 1, Hm: r.Hm }; }
+async function savePhoto(r, c) {
+  if (!r.quad || !c || r.p) return;
+  try {
+    const k = cropOf(r.quad, c.width, c.height), s = Math.min(1, 900 / k.bw), w = Math.round(k.bw * s), h = Math.round(k.bh * s);
+    const t = document.createElement('canvas'); t.width = w; t.height = h; t.getContext('2d').drawImage(c, k.bx, k.by, k.bw, k.bh, 0, 0, w, h);
+    const blob = await new Promise((rs) => t.toBlob(rs, 'image/jpeg', 0.6)); if (!blob) return;
+    const pid = 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), key = pkey(pid);
+    if (!SESSION.includes(r)) return;
+    if (await pput(key, { b: blob, bx: k.bx, by: k.by, s, Hm: r.Hm })) {
+      if (SESSION.includes(r)) { r.p = pid; saveSession(); } else pdel(key);   // dibatalkan selagi foto disimpan
+    }
+  } catch (e) {}
+}
+async function loadPhoto(e) {
+  const rec = e.p && await pget(pkey(e.p));
+  if (!rec || last !== e) return;
+  let src; try { src = await createImageBitmap(rec.b); } catch (er) { return; }
+  if (last !== e) return;
+  PV = { r: e, src, sx: 0, sy: 0, sw: src.width, sh: src.height, dw: src.width, dh: src.height, bx: rec.bx, by: rec.by, s: rec.s, Hm: rec.Hm };
+  show();
+}
+// bersihkan foto yang tidak dipakai hasil mana pun (mis. sisa hapus yang gagal). Daftar kunci dibaca dulu, baru dicocokkan, supaya foto yang baru masuk aman.
+async function photoGC() {
+  if (live) return;
+  const keys = await ptx('readonly', (st) => st.getAllKeys()); if (!keys) return;
+  const used = new Set();
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k.startsWith('omrSess3:')) JSON.parse(localStorage.getItem(k)).forEach((o) => { if (o.p) used.add(k.slice(9) + ':' + o.p); });
+    }
+  } catch (e) { return; }
+  keys.filter((k) => !used.has(k)).forEach((k) => pdel(k));
+}
 
 /* ---- cadangan data: ekspor/impor JSON, penyimpanan permanen ---- */
 const BK_RE = /^(omrMeta2|omrKey3:[\w-]+:[\w-]+|omrSess3:[\w-]+:[\w-]+|omrRos:[\w-]+)$/;
@@ -433,7 +525,7 @@ const sure = async (title, text, lbl) => (await ask(title, text, [{ t: lbl || 'Y
 
 // Simpan hasil scan. Kalau ID sudah ada, tanya dulu (setelah layar hasil tampil, jadi jelas lembar mana yang dimaksud).
 // res.unsaved: 'pending' (menunggu pilihan) | 'skip' (guru memilih tidak menyimpan) | 'grid' (grid tidak cocok) | kosong = sudah tersimpan
-async function saveOrAsk(res) {
+async function saveOrAsk(res, c) {
   res.t = Date.now();
   const old = res.id.includes('?') ? null : SESSION.find((o) => o.id === res.id);
   let ch = 'add';
@@ -449,8 +541,8 @@ async function saveOrAsk(res) {
   else {
     delete res.unsaved;
     const k = old ? SESSION.indexOf(old) : -1;
-    if (ch === 'replace' && k >= 0) SESSION[k] = res; else SESSION.push(res);
-    saveSession(); msg('Tersimpan');
+    if (ch === 'replace' && k >= 0) { if (SESSION[k].p) pdel(pkey(SESSION[k].p)); SESSION[k] = res; } else SESSION.push(res);
+    saveSession(); msg('Tersimpan'); savePhoto(res, c);
   }
   if (last === res) show();
 }
@@ -459,7 +551,7 @@ function renderList() {
   const b = $('lbody'); b.innerHTML = '';
   $('clsBtn').textContent = curName() + ' · ' + exName() + ' ▾';
   const nr = rosCount();
-  let stat = SESSION.length + ' lembar di-scan';
+  let stat = SESSION.length + ' lembar di-scan · ' + NQ() + ' soal' + (keyCount() && keyCount() < NQ() ? ' · ' + (NQ() - keyCount()) + ' belum berkunci' : '');
   let missHtml = '';
   if (nr) {
     const seen = new Set(SESSION.filter((e) => !e.id.includes('?')).map((e) => String(parseInt(e.id, 10))).filter((k) => ROSTER[k]));
@@ -479,7 +571,7 @@ function renderList() {
   }
   for (let n = SESSION.length - 1; n >= 0; n--) {
     const e = SESSION[n], t = tally(e), nm = rosterName(e.id);
-    const g = e.flags.filter((f) => f === 'ganda').length, k = t.nk ? t.kosong : e.answers.filter((a) => a === '-').length;
+    const g = gandaN(e), k = t.nk ? t.kosong : e.answers.filter((a, i) => i < NQ() && a === '-').length;
     const w = [];
     if (e.id.includes('?')) w.push('ID tidak terbaca');
     else if (nr && !nm) w.push('ID tidak ada di daftar');
@@ -497,16 +589,81 @@ function openList() {
   if (!history.state || history.state.v !== 'list') history.pushState({ v: 'list' }, '');
   $('listpanel').style.display = 'flex';
 }
-function closeList() { ['listpanel', 'clspanel', 'rosterpanel'].forEach((id) => ($(id).style.display = 'none')); }
+function closeList() { ['listpanel', 'clspanel', 'rosterpanel', 'anpanel'].forEach((id) => ($(id).style.display = 'none')); }
+
+/* ---- analisis butir soal: persen benar, sebaran pilihan, daya beda per nomor ---- */
+let AN_SORT = 'no';
+function itemStats() {
+  const n = SESSION.length, rows = [];
+  const order = SESSION.map((e) => ({ e, b: tally(e).benar })).sort((x, y) => y.b - x.b);
+  const g = Math.max(1, Math.round(n * 0.27));
+  const up = order.slice(0, g).map((o) => o.e), lo = order.slice(n - g).map((o) => o.e);
+  for (let i = 0; i < NQ(); i++) {
+    const k = KEY[i]; if (!keyOk(i)) continue;
+    const ct = { A: 0, B: 0, C: 0, D: 0, E: 0, '-': 0, '*': 0 };
+    SESSION.forEach((e) => { const a = e.answers[i]; if (a in ct) ct[a]++; });
+    const benar = ct[k] || 0, p = n ? benar / n : 0;
+    let topWrong = 0, topWrongOpt = '';
+    OPTS().split('').forEach((o) => { if (o !== k && ct[o] > topWrong) { topWrong = ct[o]; topWrongOpt = o; } });
+    const D = n >= 10 ? (up.filter((e) => e.answers[i] === k).length - lo.filter((e) => e.answers[i] === k).length) / g : null;
+    const flags = [], dom = n >= 5 && topWrong > benar && topWrong >= Math.max(3, n * 0.3);
+    if (dom) flags.push('Pilihan ' + topWrongOpt + ' lebih banyak dipilih daripada kunci (' + k + '), cek kunci');
+    if (D !== null && D < 0) flags.push('Daya beda negatif, siswa pandai justru lebih sering salah');
+    const outO = 'ABCDE'.split('').filter((o) => !OPTS().includes(o)).reduce((s, o) => s + ct[o], 0);
+    rows.push({ no: i + 1, k, ct, outO, benar, p, D, flags, domOpt: dom ? topWrongOpt : '', level: p >= 0.7 ? 'Mudah' : p < 0.3 ? 'Sukar' : 'Sedang' });
+  }
+  return rows;
+}
+function renderAn() {
+  const b = $('abody'); b.innerHTML = '';
+  const n = SESSION.length, kc = keyCount();
+  $('aok').textContent = 'Tutup';
+  if (!n || !kc) {
+    const em = document.createElement('div'); em.className = 'empty';
+    em.innerHTML = !kc ? '<b>Kunci jawaban belum diisi</b><p>Analisis soal dihitung dari kunci dan hasil scan di ' + esc(curName()) + ' · ' + esc(exName()) + '.</p>' : '<b>Belum ada lembar yang di-scan</b><p>Scan beberapa lembar dulu untuk ' + esc(curName()) + ' · ' + esc(exName()) + '.</p>';
+    const sb = document.createElement('button'); sb.className = 'btn pri blk';
+    sb.textContent = !kc ? 'Isi kunci jawaban' : 'Scan lembar pertama';
+    sb.onclick = !kc ? () => { closeAn(); openKey(); } : scanFromList;
+    em.appendChild(sb); b.appendChild(em); return;
+  }
+  const R = itemStats(), hard = R.slice().sort((x, y) => x.p - y.p || x.no - y.no), easy = R.slice().sort((x, y) => y.p - x.p || x.no - y.no);
+  const pc = (r) => fmt(Math.round(r.p * 1000) / 10) + '%';
+  const nSukar = R.filter((r) => r.level === 'Sukar').length, nMudah = R.filter((r) => r.level === 'Mudah').length, nFlag = R.filter((r) => r.flags.length).length;
+  let h = '<p class="lstat">' + n + ' lembar · ' + R.length + ' soal berkunci</p>';
+  if (n < 10) h += '<p class="khelp">Baru ' + n + ' lembar, jadi angka masih kasar. Daya beda baru dihitung mulai 10 lembar.</p>';
+  h += '<div class="asum"><div><small>Tersulit</small><b>No. ' + hard[0].no + '</b><span>' + pc(hard[0]) + ' benar</span></div><div><small>Termudah</small><b>No. ' + easy[0].no + '</b><span>' + pc(easy[0]) + ' benar</span></div><div><small>Sukar / Mudah</small><b>' + nSukar + ' / ' + nMudah + '</b><span>soal</span></div></div>';
+  if (nFlag) h += '<p class="awarn">⚠ ' + nFlag + ' soal perlu dicek (ditandai di bawah).</p>';
+  h += '<div class="seg" role="group" aria-label="Urutan"><button id="sNo" class="' + (AN_SORT === 'no' ? 'on' : '') + '">Urut nomor</button><button id="sHard" class="' + (AN_SORT === 'hard' ? 'on' : '') + '">Tersulit dulu</button></div><div id="alist"></div>';
+  b.innerHTML = h;
+  const L = $('alist'), list = AN_SORT === 'hard' ? hard : R;
+  list.forEach((r) => {
+    const d = document.createElement('div'); d.className = 'ai ' + r.level.toLowerCase() + (r.flags.length ? ' chk' : '');
+    const dist = OPTS().split('').map((o) => '<span class="' + (o === r.k ? 'key' : o === r.domOpt ? 'top' : '') + '">' + o + ' ' + r.ct[o] + '</span>').join('') + ((r.ct['-'] || r.ct['*'] || r.outO) ? '<span class="oth">kosong ' + r.ct['-'] + (r.ct['*'] ? ' · ganda ' + r.ct['*'] : '') + (r.outO ? ' · di luar pilihan ' + r.outO : '') + '</span>' : '');
+    d.innerHTML = '<div class="ah"><b>' + r.no + '</b><span class="lv">' + r.level + '</span><strong>' + pc(r) + '</strong></div><div class="pb"><i style="width:' + Math.round(r.p * 100) + '%"></i></div><div class="dist">' + dist + '</div>' + (r.D !== null ? '<small class="dd">Daya beda ' + fmt(Math.round(r.D * 100) / 100) + '</small>' : '') + r.flags.map((f) => '<p class="fl">⚠ ' + esc(f) + '</p>').join('');
+    L.appendChild(d);
+  });
+  $('sNo').onclick = () => { AN_SORT = 'no'; renderAn(); };
+  $('sHard').onclick = () => { AN_SORT = 'hard'; renderAn(); };
+  b.insertAdjacentHTML('beforeend', '<p class="khelp">Mudah: 70% ke atas benar. Sukar: di bawah 30%. Huruf kuning = kunci; huruf merah = pilihan salah yang lebih banyak dipilih daripada kunci. Lembar ID kembar yang disimpan sebagai tambahan ikut dihitung.</p>');
+}
+function openAn() {
+  renderAn();
+  if (!history.state || history.state.v !== 'an') history.pushState({ v: 'an' }, '');
+  $('anpanel').style.display = 'flex';
+}
+function closeAn() { $('anpanel').style.display = 'none'; if (history.state && history.state.v === 'an') history.back(); }
+$('anBtn').onclick = openAn;
+$('aok').onclick = closeAn;
 $('listBtn').onclick = openList;
 $('lok').onclick = () => { if (history.state && history.state.v === 'list') history.back(); else closeList(); };
 const LCLR = document.createElement('button');   // tombol bahaya: di dasar daftar, terpisah dari aksi lain
 LCLR.id = 'lclear'; LCLR.className = 'btn dng blk'; LCLR.innerHTML = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Hapus semua hasil di ujian ini';
 LCLR.onclick = async () => {
   if (!SESSION.length) return;
-  if (await sure('Hapus SEMUA hasil scan?', SESSION.length + ' hasil di ' + curName() + ' · ' + exName() + ' akan terhapus. Tidak bisa dikembalikan.', 'Ya, hapus semua')) { SESSION = []; saveSession(); renderList(); }
+  if (await sure('Hapus SEMUA hasil scan?', SESSION.length + ' hasil di ' + curName() + ' · ' + exName() + ' akan terhapus. Tidak bisa dikembalikan.', 'Ya, hapus semua')) { pdelPrefix(CLS.cur + ':' + curEx().id + ':'); SESSION = []; saveSession(); renderList(); }
 };
 function scanFromList() {
+  if ($('anpanel').style.display === 'flex') { $('anpanel').style.display = 'none'; if (history.state && history.state.v === 'an') { window.addEventListener('popstate', () => scanFromList(), { once: true }); history.back(); return; } }
   if (history.state && history.state.v === 'list') { window.addEventListener('popstate', () => start(), { once: true }); history.back(); } else { closeList(); start(); }
 }
 
@@ -527,9 +684,9 @@ function renderCls() {
   $('exhead').textContent = 'Ujian di ' + c.name;
   const xl = $('xlist'); xl.innerHTML = '';
   c.ex.forEach((x) => {
-    let kn = 0; try { kn = keyN(localStorage.getItem('omrKey3:' + c.id + ':' + x.id)); } catch (e) {}
+    let kn = 0; try { kn = keyN(localStorage.getItem('omrKey3:' + c.id + ':' + x.id), x); } catch (e) {}
     const on = x.id === c.xc, row = document.createElement('div'); row.className = 'cls' + (on ? ' on' : '');
-    row.innerHTML = '<span class="rad">' + CKSVG + '</span><span class="ct"><b>' + esc(x.name) + '</b><small>' + sessCount(c.id, x.id) + ' lembar · kunci ' + kn + '/50</small></span><button class="more" aria-label="Opsi ujian ' + esc(x.name) + '">⋯</button>';
+    row.innerHTML = '<span class="rad">' + CKSVG + '</span><span class="ct"><b>' + esc(x.name) + '</b><small>' + sessCount(c.id, x.id) + ' lembar · kunci ' + kn + '/' + exN(x) + (exO(x) === 4 ? ' · A–D' : '') + '</small></span><button class="more" aria-label="Opsi ujian ' + esc(x.name) + '">⋯</button>';
     row.onclick = () => { switchExam(x.id); $('clspanel').style.display = 'none'; };
     row.querySelector('.more').onclick = (ev) => { ev.stopPropagation(); examMenu(x); };
     xl.appendChild(row);
@@ -556,6 +713,7 @@ async function examMenu(x) {
     const y = await ask('Hapus ujian "' + x.name + '"?', 'Kunci jawaban dan ' + n + ' hasil scan ujian ini ikut terhapus. Tidak bisa dikembalikan.', [{ t: 'Ya, hapus', cls: 'dng', v: 'y' }, { t: 'Batal', v: 'n' }]);
     if (y !== 'y') return;
     try { localStorage.removeItem('omrKey3:' + c.id + ':' + x.id); localStorage.removeItem('omrSess3:' + c.id + ':' + x.id); } catch (e) {}
+    pdelPrefix(c.id + ':' + x.id + ':');
     c.ex = c.ex.filter((e) => e.id !== x.id);
     if (c.xc === x.id) { c.xc = c.ex[0].id; saveMeta(); reloadAll(); } else saveMeta();
     renderCls(); renderList();
@@ -565,7 +723,7 @@ $('clsBtn').onclick = () => { renderCls(); $('clspanel').style.display = 'flex';
 $('cok').onclick = () => { $('clspanel').style.display = 'none'; };
 $('cnew').onclick = async () => {
   const n = await askText('Kelas baru', 'Nama kelas, misalnya 7A.', '', 'Tambah'); if (!n) return;
-  const id = 'k' + Date.now(); CLS.list.push({ id, name: n, ex: [{ id: 'u1', name: 'Ujian 1' }], xc: 'u1' }); saveMeta(); switchClass(id); $('clspanel').style.display = 'none';
+  const id = 'k' + Date.now(); CLS.list.push({ id, name: n, ex: [{ id: 'u1', name: 'ASAS' }], xc: 'u1' }); saveMeta(); switchClass(id); $('clspanel').style.display = 'none';
 };
 $('xnew').onclick = async () => {
   const c = curCls(), n = await askText('Ujian baru', 'Nama ujian, misalnya UH 1 Sel.', 'Ujian ' + (c.ex.length + 1), 'Tambah'); if (!n) return;
@@ -581,6 +739,7 @@ async function classMenu(c) {
     if (CLS.list.length < 2) { msg('Minimal harus ada satu kelas.', true); return; }
     if (!(await sure('Hapus kelas "' + c.name + '"?', c.ex.length + ' ujian, ' + n + ' hasil scan, dan daftar siswanya ikut terhapus. Tidak bisa dikembalikan.'))) return;
     try { c.ex.forEach((x) => { localStorage.removeItem('omrKey3:' + c.id + ':' + x.id); localStorage.removeItem('omrSess3:' + c.id + ':' + x.id); }); localStorage.removeItem('omrRos:' + c.id); } catch (e) {}
+    pdelPrefix(c.id + ':');
     const was = c.id === CLS.cur;
     CLS.list = CLS.list.filter((k) => k.id !== c.id); if (was) CLS.cur = CLS.list[0].id; saveMeta();
     if (was) reloadAll(); else updListBtn();
@@ -634,7 +793,7 @@ function exportXlsx() {
     if (e.id.includes('?')) w.push('ID tidak terbaca');
     else if (nr && !rosterName(e.id)) w.push('ID tidak ada di daftar');
     if (isDup(e)) w.push('ID kembar');
-    const g = e.flags.filter((f) => f === 'ganda').length; if (g) w.push(g + ' soal ganda belum dikoreksi');
+    const g = gandaN(e); if (g) w.push(g + ' soal ganda belum dikoreksi');
     return w.join('; ');
   };
   const cells = (e) => { const t = tally(e); return [t.benar, t.salah, t.kosong, nilaiE(e)]; };
@@ -650,7 +809,15 @@ function exportXlsx() {
   } else {
     SESSION.slice().sort((a, c) => (a.id < c.id ? -1 : a.id > c.id ? 1 : 0)).forEach((e, i) => rows.push([i + 1, e.id, '', ...cells(e), note(e)]));
   }
-  const bytes = XLSXMINI.build(rows, curName() + ' - ' + exName(), [6, 10, 32, 22, 9, 9, 14, 34]);
+  let extra = [];
+  if (SESSION.length) {   // sheet ke-2: analisis butir soal
+    const ar = [['No', 'Kunci', 'Jumlah benar', '% Benar', 'Tingkat', 'A', 'B', 'C', 'D', 'E', 'Kosong', 'Ganda', 'Daya beda', 'Catatan']];
+    itemStats().forEach((r) => ar.push([r.no, r.k, r.benar, Math.round(r.p * 1000) / 10, r.level, r.ct.A, r.ct.B, r.ct.C, r.ct.D, r.ct.E, r.ct['-'], r.ct['*'], r.D === null ? '' : Math.round(r.D * 100) / 100, r.flags.join('; ')]));
+    ar.push([], ['Dari ' + SESSION.length + ' lembar. Mudah: 70% ke atas benar; Sukar: di bawah 30%. Daya beda baru dihitung mulai 10 lembar.']);
+    extra = [{ name: 'Analisis soal', rows: ar, widths: [6, 8, 14, 10, 10, 6, 6, 6, 6, 6, 9, 8, 11, 50] }];
+  }
+  const mk = NQ() - keyCount();
+  const bytes = XLSXMINI.build(rows, curName() + ' - ' + exName(), [6, 10, 32, 22, 9, 9, 14, 34], extra);
   const d = new Date(), tgl = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   const safe = (t) => t.replace(/[^\w\-]+/g, '_');
   const fn = 'PG_' + safe(curName()) + '_' + safe(exName()) + '_' + tgl + '.xlsx';
@@ -658,15 +825,16 @@ function exportXlsx() {
   const a = document.createElement('a'); a.href = u; a.download = fn; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(u), 5000);
   const skipN = rows.slice(1).filter((r) => r[7]).length;
-  const t = fn + ' diunduh (' + (rows.length - 1) + ' baris' + (skipN ? ', ' + skipN + ' baris punya catatan, cek kolom Catatan' : '') + ').';
-  if (skipN) info('File Excel diunduh', t); else msg('Tersimpan: ' + t);
+  const t = fn + ' diunduh (' + (rows.length - 1) + ' baris' + (skipN ? ', ' + skipN + ' baris punya catatan, cek kolom Catatan' : '') + ').' + (mk > 0 ? ' PERHATIAN: ' + mk + ' dari ' + NQ() + ' soal belum ada kuncinya, jadi tidak ikut dinilai (' + missTxt(keyMiss()) + ').' : '');
+  if (skipN || mk > 0) info('File Excel diunduh', t); else msg('Tersimpan: ' + t);
 }
 $('xlsBtn').onclick = exportXlsx;
 function viewEntry(e) {
   closeList(); history.replaceState({ v: 'result' }, '');
-  last = e; shot = null; badgeOn = true;
+  last = e; shot = null; PV = null; badgeOn = true; cv.classList.remove('zoom');
   $('done').classList.remove('hide'); document.body.classList.add('res');
   msg('Hasil tersimpan. Ketuk kotak soal untuk mengoreksi.'); show(); window.scrollTo(0, 0);
+  if (e.p) loadPhoto(e);
 }
 
 /* ---- koreksi manual: ketuk soal atau ID ---- */
@@ -683,6 +851,7 @@ function editQ(i) {
   if (!last) return;
   if (last.unsaved) { if (last.unsaved !== 'pending') msg('Hasil belum disimpan, belum bisa dikoreksi.', true); return; }
   editing = i;
+  [...$('qopts').children].forEach((b) => { if (b.dataset.v === 'E') b.classList.toggle('hide', exO() === 4); });
   const a = last.answers[i];
   $('qtitle').textContent = 'Soal ' + (i + 1) + ' — terbaca: ' + ({ '-': 'kosong', '*': 'ganda' }[a] || a) + (KEY[i] ? ' · kunci: ' + KEY[i] : '');
   document.querySelectorAll('#qopts button').forEach((b) => b.classList.toggle('on', b.dataset.v === a));
@@ -708,7 +877,7 @@ async function delCur() {
   if (!last) return;
   if (!(await sure('Hapus hasil ini?', 'Lembar ' + last.id + ' dihapus dari daftar. Tidak bisa dikembalikan.'))) return;
   const i = SESSION.indexOf(last);
-  if (i >= 0) { SESSION.splice(i, 1); saveSession(); }
+  if (i >= 0) { if (last.p) pdel(pkey(last.p)); SESSION.splice(i, 1); saveSession(); }
   goBack();
 }
 
@@ -720,6 +889,7 @@ window.addEventListener('popstate', (e) => {
   if (live || $('cam').style.display === 'flex') stopCam();
   if ($('keypanel').style.display === 'flex') closeKey();
   if (($('listpanel').style.display === 'flex' || $('clspanel').style.display === 'flex' || $('rosterpanel').style.display === 'flex') && v !== 'list') closeList();
+  if ($('anpanel').style.display === 'flex' && v !== 'an') $('anpanel').style.display = 'none';
   if ($('qedit').style.display === 'flex') closeQ();
   if ($('bkpanel').style.display === 'flex') closeBk();
   if (v === 'home') clearResult();
@@ -727,14 +897,14 @@ window.addEventListener('popstate', (e) => {
 function goBack() { if (history.state && history.state.v !== 'home') history.back(); else { stopCam(); clearResult(); } }
 
 function clearResult() {
-  last = null; shot = null;
+  last = null; shot = null; PV = null;
   cv.classList.add('hide'); $('sum').innerHTML = ''; $('grid').innerHTML = '';
   $('done').classList.add('hide'); document.body.classList.remove('res');
   window.scrollTo(0, 0);
 }
 
 async function start() {
-  last = null; shot = null; prev = null; stable = 0; busy = false;
+  last = null; shot = null; PV = null; prev = null; stable = 0; busy = false;
   seqN = 0; rearm = false; capQ = null; noQ = 0; clearTimeout(flashT); flashRes = null; $('flash').style.display = 'none'; updSeqUI();
   $('sum').innerHTML = ''; $('grid').innerHTML = ''; cv.classList.add('hide'); $('done').classList.add('hide');
   // dari layar hasil: GANTI entri riwayat (bukan tambah), supaya Selesai/Back cukup sekali walau sudah scan berkali-kali
@@ -798,7 +968,7 @@ function capture() {
   try { res = OMR.process(gray(c), c.width, c.height); }
   catch (e) { return retry(e.message); }
   if (!res.aligned) return retry('Posisi lembar belum pas, pastikan 4 pojok terlihat dan lembar rata. Mencoba lagi...');
-  if (SEQ) { seqAccept(res); return; }
+  if (SEQ) { seqAccept(res, c); return; }
   stopCam(); history.replaceState({ v: 'result' }, '');
   show1(c, res);
 }
@@ -809,16 +979,16 @@ function updSeqUI() {
 }
 // mode berurutan: lembar langsung disimpan (ID kembar ditandai, bukan ditanya), kartu hasil tampil sebentar, kamera lanjut sendiri.
 // Kalau ada yang perlu dicek (ID samar/tak terbaca, kembar, ganda, kunci kosong) kartu menunggu pilihan guru.
-function seqAccept(res) {
+function seqAccept(res, c) {
   fixId(res); res.t = Date.now();
-  SESSION.push(res); saveSession();
+  SESSION.push(res); saveSession(); savePhoto(res, c);
   seqN++; updSeqUI();
   capQ = prev ? prev.map((p) => ({ x: p.x, y: p.y })) : null;
   try { if (navigator.vibrate) navigator.vibrate(60); } catch (e) {}
   flash(res);
 }
 function flash(res) {
-  const t = tally(res), nm = rosterName(res.id), idBad = res.id.includes('?'), gl = res.flags.filter((f) => f === 'ganda').length, w = [];
+  const t = tally(res), nm = rosterName(res.id), idBad = res.id.includes('?'), gl = gandaN(res), w = [];
   if (idBad) w.push('ID tidak terbaca');
   if (isDup(res)) w.push('ID kembar');
   if (!idBad && rosCount() && !nm) w.push('ID tidak ada di daftar');
@@ -846,7 +1016,7 @@ $('fview').onclick = () => { const r = flashRes; if (!r) return; stopCam(); view
 $('fbox').onclick = () => { if ($('flash').className === 'ok') $('fview').onclick(); };   // kartu hijau: ketuk untuk memeriksa
 $('fcancel').onclick = () => {
   const i = SESSION.indexOf(flashRes);
-  if (i >= 0) { SESSION.splice(i, 1); saveSession(); seqN = Math.max(0, seqN - 1); updSeqUI(); msg('Lembar dibatalkan.'); }
+  if (i >= 0) { if (flashRes.p) pdel(pkey(flashRes.p)); SESSION.splice(i, 1); saveSession(); seqN = Math.max(0, seqN - 1); updSeqUI(); msg('Lembar dibatalkan.'); }
   seqNext();
 };
 $('seqTog').onclick = () => { SEQ = !SEQ; lsSet('omrSeq', SEQ ? '1' : '0'); updSeqUI(); };
@@ -865,51 +1035,31 @@ function fixId(res) {
   if (m) { res.id = '0'.repeat(m[1].length) + m[2]; res.autoZero = true; }
 }
 function show1(c, res) {
-  badgeOn = true; shot = c; last = res;
+  badgeOn = true; shot = c; last = res; PV = res.quad ? freshPV(c, res) : null; cv.classList.remove('zoom');
   if (res.aligned) { fixId(res); res.unsaved = 'pending'; } else res.unsaved = 'grid'; // grid tidak cocok: tidak pernah disimpan
   cv.classList.remove('hide'); cv.width = c.width; cv.height = c.height;
   $('done').classList.remove('hide'); document.body.classList.add('res');
   show(); $('sum').scrollIntoView();
-  if (res.aligned) saveOrAsk(res);
+  if (res.aligned) saveOrAsk(res, c);
 }
 
-// gambar foto lembar + lingkaran penanda + angka besar (hanya untuk hasil yang baru di-scan)
-function drawPhoto(r, benar, nk) {
-  const K = KEY;
+// gambar foto lembar + lingkaran penanda jawaban (hijau benar, merah salah, putih = kunci), memakai kunci dan koreksi terbaru
+function drawPhoto(r) {
+  const K = KEY, v = PV;
   cv.classList.remove('hide');
-  const xs = r.quad.map((p) => p.x), ys = r.quad.map((p) => p.y), qw = Math.max(...xs) - Math.min(...xs), qh = Math.max(...ys) - Math.min(...ys);
-  // potong tampilan ke area lembar (4 pojok + sedikit margin) supaya bubble lebih besar dan jelas
-  const padx = qw * 0.06, pady = qh * 0.06;
-  const bx = Math.max(0, Math.floor(Math.min(...xs) - padx)), by = Math.max(0, Math.floor(Math.min(...ys) - pady));
-  const bw = Math.min(shot.width, Math.ceil(Math.max(...xs) + padx)) - bx, bh = Math.min(shot.height, Math.ceil(Math.max(...ys) + pady)) - by;
-  if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh; }
-  ctx.drawImage(shot, bx, by, bw, bh, 0, 0, bw, bh);
+  if (cv.width !== v.dw || cv.height !== v.dh) { cv.width = v.dw; cv.height = v.dh; }
+  ctx.drawImage(v.src, v.sx, v.sy, v.sw, v.sh, 0, 0, v.dw, v.dh);
   const ring = (y, x, rad, col, lw) => {
-    const [u, v] = OMR.map(r.Hm, x, y);
-    ctx.beginPath(); ctx.arc(u - bx, v - by, rad, 0, 7); ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.stroke();
+    const [u, w] = OMR.map(v.Hm, x, y);
+    ctx.beginPath(); ctx.arc((u - v.bx) * v.s, (w - v.by) * v.s, rad * v.s, 0, 7); ctx.strokeStyle = col; ctx.lineWidth = Math.max(2, lw * v.s); ctx.stroke();
   };
   r.answers.forEach((a, i) => {
+    if (i >= NQ()) return;
     const p = OMR.qPos(i + 1), idx = 'ABCDE'.indexOf(a), k = K[i], ki = 'ABCDE'.indexOf(k || '');
     if (idx >= 0) ring(p.ys[idx], p.x, 9, k ? (a === k ? '#00e676' : '#ff5252') : (okFlag(r.flags[i]) ? '#00e676' : '#ffab00'), 3);
     else p.ys.forEach((y) => ring(y, p.x, 5, '#ffab00', 3));
     if (ki >= 0 && a !== k) ring(p.ys[ki], p.x, 12, '#ffffff', 2); // kunci yang benar
   });
-  // angka benar besar di tengah lembar, tulisan kecil di bawahnya; ketuk foto untuk menyembunyikan
-  if (0 && (badgeOn || !nk)) {
-    const cx = (Math.min(...xs) + Math.max(...xs)) / 2 - bx, cy = (Math.min(...ys) + Math.max(...ys)) / 2 - by;
-    const bigF = Math.round(bw * 0.3), smF = Math.round(bw * 0.058), pad = bw * 0.035;
-    ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
-    let lines;
-    if (nk) lines = [[String(benar), bigF, '#00e676', bigF * 0.78], ['benar dari ' + nk + ' soal', smF, '#fff', smF * 1.15]];
-    else lines = [['Kunci jawaban', Math.round(smF * 1.3), '#ffab00', smF * 1.5], ['belum diisi', Math.round(smF * 1.3), '#ffab00', smF * 1.5], ['(ketuk di sini)', smF, '#fff', smF * 1.15]];
-    const th = lines.reduce((t, l) => t + l[3], 0) + pad * 2 + (nk ? bigF * 0.04 : 0);
-    let tw = 0; lines.forEach((l) => { ctx.font = 'bold ' + l[1] + 'px system-ui,sans-serif'; tw = Math.max(tw, ctx.measureText(l[0]).width); });
-    const rw = Math.min(bw - 6, tw + pad * 3), rx = cx - rw / 2, ry = cy - th / 2;
-    ctx.fillStyle = 'rgba(0,0,0,.66)';
-    if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(rx, ry, rw, th, pad); ctx.fill(); } else ctx.fillRect(rx, ry, rw, th);
-    let y = ry + pad;
-    lines.forEach((l) => { y += l[3]; ctx.font = 'bold ' + l[1] + 'px system-ui,sans-serif'; ctx.fillStyle = l[2]; ctx.fillText(l[0], cx, y); y += (l === lines[0] && nk ? bigF * 0.04 : 0); });
-  }
 }
 
 // banner untuk hasil yang BELUM tersimpan
@@ -921,30 +1071,35 @@ function uns(r) {
 function bindUns(r) {
   const a = $('uretry'), b = $('uask');
   if (a) a.onclick = () => $('next').click();
-  if (b) b.onclick = () => { r.unsaved = 'pending'; saveOrAsk(r); };
+  if (b) b.onclick = () => { r.unsaved = 'pending'; saveOrAsk(r, shot); };
 }
 function show() {
-  const r = last, K = KEY, { benar, nk } = tally(r), withPhoto = !!(shot && r.quad);
+  const r = last, K = KEY, { benar, nk } = tally(r), withPhoto = !!(PV && PV.r === r);
   const g = $('grid'); g.innerHTML = '';
   $('dAns').classList.toggle('hide', r.unsaved === 'grid'); $('del').classList.toggle('hide', !!r.unsaved);
+  const NN = NQ(), OO = OPTS(), outI = [];
   r.answers.forEach((a, i) => {
-    const k = K[i], c = document.createElement('div'); let cls = okFlag(r.flags[i]) ? 'ok' : 'warn';
+    if (i >= NN) return;
+    const k = keyOk(i) ? K[i] : '', c = document.createElement('div'); let cls = okFlag(r.flags[i]) ? 'ok' : 'warn';
     if (k && a !== k) cls = 'bad';
+    if (a !== '-' && a !== '*' && !OO.includes(a)) { cls = 'warn'; outI.push(i + 1); }
     c.className = 'c ' + cls;
     c.innerHTML = '<b>' + (i + 1) + '</b><span>' + a + (k && a !== k ? ' (' + k + ')' : '') + (r.flags[i] === 'edit' ? ' ✎' : '') + '</span>';
     c.onclick = () => editQ(i);
     g.appendChild(c);
   });
-  if (withPhoto) drawPhoto(r, benar, nk); else cv.classList.add('hide');
+  if (withPhoto) drawPhoto(r); else cv.classList.add('hide');
   $('dPhoto').classList.toggle('hide', !withPhoto);
   if (r.unsaved === 'grid') { $('sum').innerHTML = uns(r) + '<div class="ring off"><b>–</b></div><p class="of">Skor tidak ditampilkan karena grid tidak cocok</p>'; bindUns(r); return; }
   const idBad = r.id.includes('?'), dup = isDup(r), nm = rosterName(r.id), noList = !idBad && rosCount() && !nm;
-  const gl = r.flags.map((f, i) => (f === 'ganda' ? i : -1)).filter((i) => i >= 0), al = [];
+  const gl = r.flags.map((f, i) => (f === 'ganda' && i < NN ? i : -1)).filter((i) => i >= 0), al = [];
   if (idBad) al.push('ID tidak terbaca, ketuk ID untuk memperbaiki');
   if (dup) al.push('ID kembar dengan lembar lain');
   if (noList) al.push('ID tidak ada di daftar siswa ' + esc(curName()));
   if (r.autoZero) al.push('Kolom kosong di depan dianggap 0, cek ID');
   if (r.idWeak && !idBad) al.push('ID terbaca samar (isian tipis), cek ID');
+  if (outI.length) al.push('Soal ' + outI.slice(0, 6).join(', ') + (outI.length > 6 ? ' dst' : '') + ' terbaca di luar pilihan ' + OO[0] + '–' + OO[OO.length - 1] + ', cek lembar');
+  if (nk && nk < NN) { const mm = keyMiss(); al.push(mm.length + ' soal belum ada kuncinya (' + missTxt(mm) + '), tidak dinilai'); }
   $('sum').innerHTML = uns(r) + (nk ? '<div class="ring" style="--p:' + Math.round(benar / nk * 100) + '"><b>' + benar + '</b></div><p class="of">benar dari ' + nk + ' soal</p><p class="nilai">Nilai <b>' + fmt(nilaiE(r)) + '</b></p>' : '<div class="ring off"><b>?</b></div><p class="of">Kunci jawaban belum diisi</p><button id="kfix" class="btn pri sm">Isi kunci jawaban</button>') +
     '<div class="who"><span id="idv" class="idv' + (idBad ? ' bad' : '') + '">' + r.id + '</span><small class="tap">✎ ketuk ID untuk mengubah</small>' + (nm ? '<span class="nm">' + esc(nm) + '</span>' : '') + '</div>' +
     '<ul class="al">' + al.map((t) => '<li class="w">' + t + '</li>').join('') +
@@ -961,7 +1116,7 @@ $('del').onclick = delCur; $('rback').onclick = goBack; $('next').onclick = () =
 $('clsChip').onclick = () => { renderCls(); $('clspanel').style.display = 'flex'; };
 $('xlsHome').onclick = exportXlsx;
 $('done').onclick = goBack;
-cv.onclick = () => { if (!last) return; if (!keyCount()) openKey(); else { badgeOn = !badgeOn; show(); } };
+cv.onclick = () => { if (!last) return; if (!keyCount()) openKey(); else cv.classList.toggle('zoom'); };   // ketuk foto: perbesar / perkecil
 $('again').onclick = () => { stopCam(); start(); };
 $('f').onchange = (e) => {
   const file = e.target.files[0]; if (!file) return; stopCam();
@@ -973,7 +1128,7 @@ $('f').onchange = (e) => {
   };
   im.src = URL.createObjectURL(file); e.target.value = '';
 };
-loadMeta(); loadKey(); buildKey(); loadSession(); loadRoster(); updListBtn(); askPersist();
+loadMeta(); loadKey(); buildKey(); loadSession(); loadRoster(); updListBtn(); askPersist(); setTimeout(photoGC, 4000);
 </script>
 </body>
 </html>
