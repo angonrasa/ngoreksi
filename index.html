@@ -10,18 +10,20 @@
 <div id="msg" role="status" aria-live="polite"></div>
 <main id="home">
   <header class="bar"><div class="brandbox"><b class="brand">Ngoreksi LJK</b><small class="by">by angonrasa</small></div><button id="clsChip" class="chip" aria-label="Ganti kelas atau ujian"><small id="clsLbl">Kelas 7</small><span><span id="exLbl">ASAS</span> ▾</span></button></header>
-  <section class="steps">
-    <button id="keyBtn" class="card"><i class="step">1</i><span class="ct"><b>Kunci jawaban</b><small id="kVal">0/50</small></span><em id="kGo" class="go">Isi ›</em></button>
+  <section class="hero">
+    <div class="vf" aria-hidden="true"><svg viewBox="0 0 240 160" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 40V18a12 12 0 0112-12h22M200 6h22a12 12 0 0112 12v22M234 120v22a12 12 0 01-12 12h-22M40 154H18a12 12 0 01-12-12v-22"/></svg><span class="vfi"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><i class="vfl"></i></div>
+    <p id="hint0" class="cap"></p>
   </section>
-  <button id="again" class="bubble"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><i class="step bn">2</i><span>Scan</span><small>Ketuk untuk mulai</small></button>
-  <p class="sub">Arahkan kamera ke lembar jawaban. Foto terambil otomatis saat 4 pojok terlihat. Ganti lembar, scan berikutnya jalan sendiri.</p>
-  <div class="pad"><label class="btn blk"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 16l-5-5-9 9"/></svg>Atau pilih foto dari galeri<input id="f" type="file" accept="image/*"></label></div>
-  <section class="steps">
-    <button id="listBtn" class="card"><i class="step">3</i><span class="ct"><b>Hasil &amp; nilai</b><small id="rVal">0 lembar</small></span><em class="go">Lihat ›</em></button>
-    <button id="bkBtn" class="card slim"><span class="ct"><b>Cadangan data</b><small id="bkVal">Belum pernah dicadangkan</small></span><em class="go">Buka ›</em></button>
-    <button id="lastRow" class="card slim hide"><span class="ct"><b id="lastT"></b><small>Scan terakhir · ketuk untuk lihat</small></span><b id="lastS" class="sc"></b></button>
-    <button id="xlsHome" class="btn pri blk hide"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Unduh nilai (Excel)</button>
+  <section class="grp">
+    <button id="keyBtn" class="row"><i class="ri" style="--c:#ffd34d"><svg class="ri-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L20 3M16 7l3 3M14 9l2 2"/></svg></i><span class="rt">Kunci jawaban</span><span id="kVal" class="rv">0/50</span><span class="chev">›</span></button>
+    <button id="listBtn" class="row"><i class="ri" style="--c:#62e3a4"><svg class="ri-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></i><span class="rt">Hasil &amp; nilai</span><span id="rVal" class="rv">0 lembar</span><span class="chev">›</span></button>
   </section>
+  <section class="grp">
+    <label class="row"><i class="ri" style="--c:#6cb6ff"><svg class="ri-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-9 9"/></svg></i><span class="rt">Pilih foto dari galeri</span><span class="chev">›</span><input id="f" type="file" accept="image/*"></label>
+    <button id="xlsHome" class="row hide"><i class="ri" style="--c:#4fd1c5"><svg class="ri-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></i><span class="rt">Unduh nilai (Excel)</span><span class="chev">›</span></button>
+    <button id="bkBtn" class="row"><i class="ri" style="--c:#b69cff"><svg class="ri-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6M4 11.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></i><span class="rt">Cadangan data<small id="bkVal">Belum pernah dicadangkan</small></span><span class="chev">›</span></button>
+  </section>
+  <footer class="dock"><button id="again" class="cta"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span id="scanLbl">Mulai scan</span></button></footer>
 </main>
 <main id="result">
   <header class="bar"><button id="rback" class="btn sm">‹ Kembali</button><button id="del" class="btn dng sm"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Hapus hasil ini</button></header>
@@ -272,13 +274,14 @@ function loadSession() {
 function updListBtn() { renderHome(); }
 function renderHome() {
   $('clsLbl').textContent = curName(); $('exLbl').textContent = exName();
-  const n = keyCount(); $('kVal').textContent = n ? n + ' dari ' + NQ() + ' soal terisi' + (n < NQ() ? ' · ' + (NQ() - n) + ' belum' : '') : 'Belum diisi. Isi dulu sebelum scan';
-  $('keyBtn').classList.toggle('need', !n); $('kGo').textContent = n ? 'Ubah ›' : 'Isi ›';
-  $('rVal').textContent = SESSION.length ? SESSION.length + ' lembar sudah di-scan' : 'Belum ada lembar di-scan';
-  const L = SESSION[SESSION.length - 1];
-  $('lastRow').classList.toggle('hide', !L); $('xlsHome').classList.toggle('hide', !SESSION.length);
+  const n = keyCount(), N = NQ(), ns = SESSION.length;
+  $('kVal').textContent = n ? n + '/' + N + ' soal' : 'Belum diisi';
+  $('keyBtn').classList.toggle('need', !n || n < N);
+  $('rVal').textContent = ns ? ns + ' lembar' : 'Belum ada';
+  $('scanLbl').textContent = n ? 'Mulai scan' : 'Isi kunci jawaban';
+  $('hint0').textContent = n ? 'Arahkan kamera ke lembar jawaban. Foto terambil otomatis saat 4 pojok terlihat.' : 'Isi kunci jawaban dulu supaya nilai bisa dihitung.';
+  $('xlsHome').classList.toggle('hide', !ns);
   bkHome();
-  if (L) { const t = tally(L), nm = rosterName(L.id); $('lastT').textContent = L.id + (nm ? ' ' + nm : ''); $('lastS').textContent = t.nk ? t.benar + '/' + t.nk : ''; $('lastRow').onclick = () => viewEntry(L); }
 }
 function tally(r) {
   let benar = 0, nk = 0, kosong = 0;
@@ -1117,7 +1120,7 @@ $('clsChip').onclick = () => { renderCls(); $('clspanel').style.display = 'flex'
 $('xlsHome').onclick = exportXlsx;
 $('done').onclick = goBack;
 cv.onclick = () => { if (!last) return; if (!keyCount()) openKey(); else cv.classList.toggle('zoom'); };   // ketuk foto: perbesar / perkecil
-$('again').onclick = () => { stopCam(); start(); };
+$('again').onclick = () => { if (!keyCount()) { openKey(); return; } stopCam(); start(); };
 $('f').onchange = (e) => {
   const file = e.target.files[0]; if (!file) return; stopCam();
   const im = new Image();
