@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scan lembar jawaban</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="top" class="row">
+  <button id="again">Buka kamera</button>
+  <label class="btn">Dari foto<input id="f" type="file" accept="image/*"></label>
+  <button id="keyBtn" class="sec">Kunci jawaban</button>
+  <button id="done" class="sec hide">Tutup hasil</button>
+</div>
+<div id="msg"></div>
+<div id="sum"></div>
+<canvas id="cv" class="hide"></canvas>
+<div id="grid"></div>
+<div id="keypanel">
+  <div id="khead"><b id="kcount">Kunci jawaban</b><span><button id="kclear" class="sec">Hapus semua</button> <button id="kok">Selesai</button></span></div>
+  <div id="kbody">
+    <p class="khelp">Ketuk huruf jawaban yang benar untuk tiap soal. Ketuk lagi untuk membatalkan. Soal yang tidak dikosongkan dianggap tidak dinilai.</p>
+    <div id="klist"></div>
+    <details><summary>Punya kunci dalam bentuk teks? Tempel di sini</summary>
+      <textarea id="kpaste" rows="2" placeholder="Contoh: ABCDEABCDE... (50 huruf)"></textarea>
+      <button id="kpasteok" class="sec">Pakai teks ini</button>
+    </details>
+  </div>
+</div>
+<div id="cam">
+  <button id="close">Tutup</button>
+  <div id="stage"><video id="vid" playsinline muted autoplay></video><canvas id="ov"></canvas></div>
+  <div id="hint"></div><div id="bar"></div>
+</div>
+<script src="omr-core.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const cv = $('cv'), ctx = cv.getContext('2d'), vid = $('vid'), ov = $('ov'), octx = ov.getContext('2d');
+const sm = document.createElement('canvas'), sctx = sm.getContext('2d', { willReadFrequently: true });
+const STABLE = 6;        // frame stabil berturut-turut sebelum ambil otomatis
+const DETECT_W = 512;    // lebar gambar untuk deteksi live (lebih kecil = lebih ringan)
+const INTERVAL = 150;    // ms antar deteksi
+let KEY = Array(50).fill(''), badgeOn = true;
+let live = false, busy = false, stream = null, prev = null, stable = 0, last = null, shot = null, gbuf = null;
+
+function gray(c, out) {
+  const w = c.width, h = c.height, d = c.getContext('2d').getImageData(0, 0, w, h).data;
+  const g = out && out.length === w * h ? out : new Uint8Array(w * h);
+  for (let i = 0, j = 0; i < w * h; i++, j += 4) g[i] = (d[j] * 77 + d[j + 1] * 150 + d[j + 2] * 29) >> 8;
+  return g;
+}
+function msg(t, err) { $('hint').textContent = t; $('msg').textContent = t; $('msg').className = err ? 'err' : ''; }
+
+
+/* ---- kunci jawaban: panel ketuk A-E ---- */
+function saveKey() { try { localStorage.setItem('omrKey2', KEY.map((k) => k || '-').join('')); } catch (e) {} }
+function loadKey() {
+  try {
+    const v = localStorage.getItem('omrKey2');
+    if (v) KEY = Array.from({ length: 50 }, (_, i) => ('ABCDE'.includes(v[i]) ? v[i] : ''));
+    else { const o = (localStorage.getItem('omrKey') || '').toUpperCase().replace(/[^A-E]/g, ''); KEY = Array.from({ length: 50 }, (_, i) => o[i] || ''); }
+  } catch (e) {}
+}
+const keyCount = () => KEY.filter(Boolean).length;
+function updKeyUI() {
+  $('kcount').textContent = 'Kunci jawaban (' + keyCount() + '/50)';
+  $('keyBtn').textContent = 'Kunci jawaban (' + keyCount() + '/50)';
+  document.querySelectorAll('#klist .kq').forEach((row, i) => row.querySelectorAll('button').forEach((b, j) => b.classList.toggle('on', KEY[i] === 'ABCDE'[j])));
+}
+function buildKey() {
+  const l = $('klist'); l.innerHTML = '';
+  for (let i = 0; i < 50; i++) {
+    const row = document.createElement('div'); row.className = 'kq';
+    row.innerHTML = '<b>' + (i + 1) + '</b>';
+    [...'ABCDE'].forEach((ch) => {
+      const b = document.createElement('button'); b.textContent = ch;
+      b.onclick = () => { KEY[i] = KEY[i] === ch ? '' : ch; saveKey(); updKeyUI(); };
+      row.appendChild(b);
+    });
+    l.appendChild(row);
+  }
+  updKeyUI();
+}
+function openKey() { if (!history.state || history.state.v !== 'key') history.pushState({ v: 'key' }, ''); $('keypanel').style.display = 'flex'; }
+function closeKey() { $('keypanel').style.display = 'none'; if (last) show(); }
+$('keyBtn').onclick = openKey;
+$('kok').onclick = () => { if (history.state && history.state.v === 'key') history.back(); else closeKey(); };
+$('kclear').onclick = () => { if (confirm('Hapus semua kunci jawaban?')) { KEY = Array(50).fill(''); saveKey(); updKeyUI(); } };
+$('kpasteok').onclick = () => {
+  const t = $('kpaste').value.toUpperCase().replace(/[^A-E]/g, '');
+  KEY = Array.from({ length: 50 }, (_, i) => t[i] || ''); saveKey(); updKeyUI(); $('kpaste').value = '';
+};
+loadKey(); buildKey();
+
+/* ---- navigasi: tombol Back HP menutup kamera / hasil dulu, tidak langsung keluar dari app ---- */
+history.replaceState({ v: 'home' }, '');
+window.addEventListener('popstate', (e) => {
+  const v = (e.state && e.state.v) || 'home';
+  if (live || $('cam').style.display === 'flex') stopCam();
+  if ($('keypanel').style.display === 'flex') closeKey();
+  if (v === 'home') clearResult();
+});
+function goBack() { if (history.state && history.state.v !== 'home') history.back(); else { stopCam(); clearResult(); } }
+
+function clearResult() {
+  last = null; shot = null;
+  cv.classList.add('hide'); $('sum').innerHTML = ''; $('grid').innerHTML = '';
+  $('done').classList.add('hide'); $('again').textContent = 'Buka kamera';
+  msg('Tekan "Buka kamera" untuk mulai scan.');
+  window.scrollTo(0, 0);
+}
+
+async function start() {
+  last = null; shot = null; prev = null; stable = 0; busy = false;
+  $('sum').innerHTML = ''; $('grid').innerHTML = ''; cv.classList.add('hide'); $('done').classList.add('hide');
+  if (!history.state || history.state.v !== 'cam') history.pushState({ v: 'cam' }, '');
+  $('cam').style.display = 'flex';
+  try { if ($('cam').requestFullscreen) $('cam').requestFullscreen().catch(() => {}); } catch (e) {}
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1920 }, frameRate: { ideal: 24, max: 30 } }, audio: false });
+  } catch (e) { stopCam(); msg('Kamera tidak bisa dibuka (' + e.name + '). Buka lewat localhost atau https, atau pakai "Dari foto".', true); return; }
+  vid.srcObject = stream; await vid.play();
+  live = true; msg('Arahkan kamera ke lembar, 4 kotak hitam di pojok harus masuk layar.'); loop();
+}
+function stopCam() {
+  live = false; if (stream) stream.getTracks().forEach((t) => t.stop()); stream = null; vid.srcObject = null;
+  octx.clearRect(0, 0, ov.width, ov.height);
+  $('cam').style.display = 'none'; $('bar').style.width = '0';
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden && live) goBack(); }); // hemat baterai
+
+function loop() {
+  if (!live) return;
+  const vw = vid.videoWidth, vh = vid.videoHeight;
+  if (vw && !busy) {
+    const sw = DETECT_W, sh = Math.round(vh * sw / vw);
+    if (sm.width !== sw || sm.height !== sh) { sm.width = sw; sm.height = sh; ov.width = sw; ov.height = sh; }
+    sctx.drawImage(vid, 0, 0, sw, sh);
+    let q = null, why = '';
+    try { gbuf = gray(sm, gbuf); q = OMR.findMarkers(gbuf, sw, sh); if (!OMR.quadOK(q, sw, sh)) { q = null; why = 'Dekatkan kamera sedikit, lembar masih terlalu kecil.'; } }
+    catch (e) { q = null; why = e.message; }
+    octx.clearRect(0, 0, sw, sh);
+    if (q) {
+      octx.beginPath(); q.forEach((p, i) => (i ? octx.lineTo(p.x, p.y) : octx.moveTo(p.x, p.y))); octx.closePath();
+      octx.strokeStyle = '#00e676'; octx.lineWidth = 3; octx.stroke();
+      octx.fillStyle = 'rgba(0,230,118,.12)'; octx.fill();
+      const still = prev && q.every((p, i) => Math.hypot(p.x - prev[i].x, p.y - prev[i].y) < sw * 0.015);
+      stable = still ? stable + 1 : 0; prev = q;
+      if (stable) $('hint').textContent = 'Tahan sebentar...';
+    } else { stable = 0; prev = null; $('hint').textContent = why || 'Arahkan kamera ke lembar.'; }
+    $('bar').style.width = Math.min(100, stable / STABLE * 100) + '%';
+    if (stable >= STABLE) { capture(); return; }
+  }
+  setTimeout(loop, INTERVAL);
+}
+
+// Ambil frame penuh, proses, dan HANYA diterima kalau grid bubble benar-benar cocok dengan 4 pojok.
+function capture() {
+  busy = true;
+  const vw = vid.videoWidth, vh = vid.videoHeight, s = Math.min(1, 1800 / Math.max(vw, vh));
+  const c = document.createElement('canvas'); c.width = Math.round(vw * s); c.height = Math.round(vh * s);
+  c.getContext('2d').drawImage(vid, 0, 0, c.width, c.height);
+  let res;
+  try { res = OMR.process(gray(c), c.width, c.height); }
+  catch (e) { return retry(e.message); }
+  if (!res.aligned) return retry('Posisi lembar belum pas, pastikan 4 pojok terlihat dan lembar rata. Mencoba lagi...');
+  stopCam(); history.replaceState({ v: 'result' }, '');
+  show1(c, res);
+}
+function retry(t) { stable = 0; prev = null; busy = false; $('hint').textContent = t; $('bar').style.width = '0'; setTimeout(loop, 400); }
+
+function analyse(c) {
+  let res;
+  try { res = OMR.process(gray(c), c.width, c.height); } catch (e) { msg(e.message, true); return; }
+  if (!history.state || history.state.v !== 'result') history.pushState({ v: 'result' }, '');
+  show1(c, res);
+  if (!res.aligned) msg('Peringatan: grid tidak cocok dengan lembar, kemungkinan pojok salah terbaca. Foto ulang lebih tegak.', true);
+}
+function show1(c, res) {
+  badgeOn = true; shot = c; last = res; cv.classList.remove('hide'); cv.width = c.width; cv.height = c.height;
+  $('again').textContent = 'Scan lagi'; $('done').classList.remove('hide');
+  msg('Selesai. Cek tiap soal sebelum dipercaya.'); show(); $('sum').scrollIntoView();
+}
+
+function show() {
+  const r = last, K = KEY;
+  const xs = r.quad.map((p) => p.x), ys = r.quad.map((p) => p.y), qw = Math.max(...xs) - Math.min(...xs), qh = Math.max(...ys) - Math.min(...ys);
+  // potong tampilan ke area lembar (4 pojok + sedikit margin) supaya bubble lebih besar dan jelas
+  const padx = qw * 0.06, pady = qh * 0.06;
+  const bx = Math.max(0, Math.floor(Math.min(...xs) - padx)), by = Math.max(0, Math.floor(Math.min(...ys) - pady));
+  const bw = Math.min(shot.width, Math.ceil(Math.max(...xs) + padx)) - bx, bh = Math.min(shot.height, Math.ceil(Math.max(...ys) + pady)) - by;
+  if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh; }
+  ctx.drawImage(shot, bx, by, bw, bh, 0, 0, bw, bh);
+  const ring = (y, x, rad, col, lw) => {
+    const [u, v] = OMR.map(r.Hm, x, y);
+    ctx.beginPath(); ctx.arc(u - bx, v - by, rad, 0, 7); ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.stroke();
+  };
+  r.answers.forEach((a, i) => {
+    const p = OMR.qPos(i + 1), idx = 'ABCDE'.indexOf(a), k = K[i], ki = 'ABCDE'.indexOf(k || '');
+    if (idx >= 0) ring(p.ys[idx], p.x, 9, k ? (a === k ? '#00e676' : '#ff5252') : (r.flags[i] === 'ok' ? '#00e676' : '#ffab00'), 3);
+    else p.ys.forEach((y) => ring(y, p.x, 5, '#ffab00', 3));
+    if (ki >= 0 && a !== k) ring(p.ys[ki], p.x, 12, '#ffffff', 2); // kunci yang benar
+  });
+  let benar = 0, nk = 0; const g = $('grid'); g.innerHTML = '';
+  r.answers.forEach((a, i) => {
+    const k = K[i], c = document.createElement('div'); let cls = r.flags[i] === 'ok' ? 'ok' : 'warn';
+    if (k) { nk++; if (a === k) benar++; else cls = 'bad'; }
+    c.className = 'c ' + cls;
+    c.innerHTML = '<b>' + (i + 1) + '</b><span>' + a + (k && a !== k ? ' (' + k + ')' : '') + '</span>';
+    g.appendChild(c);
+  });
+  // angka benar besar di tengah lembar, tulisan kecil di bawahnya; ketuk foto untuk menyembunyikan
+  if (badgeOn || !nk) {
+    const cx = (Math.min(...xs) + Math.max(...xs)) / 2 - bx, cy = (Math.min(...ys) + Math.max(...ys)) / 2 - by;
+    const bigF = Math.round(bw * 0.3), smF = Math.round(bw * 0.058), pad = bw * 0.035;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    let lines;
+    if (nk) lines = [[String(benar), bigF, '#00e676', bigF * 0.78], ['benar dari ' + nk + ' soal', smF, '#fff', smF * 1.15]];
+    else lines = [['Kunci jawaban', Math.round(smF * 1.3), '#ffab00', smF * 1.5], ['belum diisi', Math.round(smF * 1.3), '#ffab00', smF * 1.5], ['(ketuk di sini)', smF, '#fff', smF * 1.15]];
+    const th = lines.reduce((t, l) => t + l[3], 0) + pad * 2 + (nk ? bigF * 0.04 : 0);
+    let tw = 0; lines.forEach((l) => { ctx.font = 'bold ' + l[1] + 'px system-ui,sans-serif'; tw = Math.max(tw, ctx.measureText(l[0]).width); });
+    const rw = Math.min(bw - 6, tw + pad * 3), rx = cx - rw / 2, ry = cy - th / 2;
+    ctx.fillStyle = 'rgba(0,0,0,.66)';
+    if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(rx, ry, rw, th, pad); ctx.fill(); } else ctx.fillRect(rx, ry, rw, th);
+    let y = ry + pad;
+    lines.forEach((l) => { y += l[3]; ctx.font = 'bold ' + l[1] + 'px system-ui,sans-serif'; ctx.fillStyle = l[2]; ctx.fillText(l[0], cx, y); y += (l === lines[0] && nk ? bigF * 0.04 : 0); });
+  }
+  $('sum').innerHTML = '<p>ID: <b>' + r.id + '</b><br><small>Di foto: hijau benar, merah salah (lingkaran putih = jawaban benar), kuning kosong atau ganda. Ketuk foto untuk menyembunyikan/menampilkan angka.</small></p>';
+}
+
+$('close').onclick = () => { goBack(); msg('Kamera ditutup.'); };
+$('done').onclick = goBack;
+cv.onclick = () => { if (!last) return; if (!keyCount()) openKey(); else { badgeOn = !badgeOn; show(); } };
+$('again').onclick = () => { stopCam(); start(); };
+$('f').onchange = (e) => {
+  const file = e.target.files[0]; if (!file) return; stopCam();
+  const im = new Image();
+  im.onload = () => {
+    const s = Math.min(1, 1800 / Math.max(im.width, im.height)), c = document.createElement('canvas');
+    c.width = Math.round(im.width * s); c.height = Math.round(im.height * s);
+    c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(im.src); analyse(c);
+  };
+  im.src = URL.createObjectURL(file); e.target.value = '';
+};
+msg('Tekan "Buka kamera" untuk mulai scan.');
+</script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+*{-webkit-tap-highlight-color:transparent}
+body{font-family:system-ui,sans-serif;margin:0;padding:0 10px 10px;background:#111;color:#eee}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+#top{position:sticky;top:0;z-index:5;background:#111;padding:10px 0 6px;margin:0}
+button,label.btn{background:#1f6feb;color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:15px}
+label.btn{background:#333}
+button.sec{background:#444}
+input[type=file]{display:none}
+textarea{width:100%;box-sizing:border-box;font:14px monospace;margin:4px 0;padding:6px;background:#222;color:#eee;border:1px solid #444;border-radius:6px}
+canvas{border-radius:6px;background:#000;display:block}
+#cv{width:100%;height:auto}
+#bar{height:5px;background:#00e676;width:0;border-radius:3px;margin-top:4px}
+#msg{margin:6px 0;font-size:14px}#msg.err{color:#ff8a80}
+#grid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:8px}
+.c{background:#222;border-radius:6px;padding:4px 6px;font-size:13px;display:flex;justify-content:space-between}
+.c.bad{background:#7a1f1f}.c.warn{background:#6b5300}.c.ok{background:#1b4d2a}
+.hide{display:none!important}
+
+/* kamera: <video> ditampilkan langsung (mulus, dipercepat GPU); canvas hanya overlay garis hijau */
+#cam{position:fixed;inset:0;background:#000;display:none;z-index:9;flex-direction:column}
+#stage{position:relative;flex:1;min-height:0}
+#vid,#ov{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:0;background:transparent}
+#ov{pointer-events:none}
+#cam #bar{margin:0;border-radius:0;height:6px}
+#hint{color:#fff;font-size:14px;text-align:center;padding:8px}
+#close{position:absolute;top:10px;right:10px;background:#000a;z-index:10}
+
+.score{background:#1b4d2a;border-radius:8px;padding:10px 12px;margin:6px 0;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.score .big{font-size:40px;font-weight:700;color:#00e676;line-height:1}
+.score.no{background:#6b5300;align-items:center}
+
+#keypanel{position:fixed;inset:0;background:#111;z-index:12;display:none;flex-direction:column}
+#khead{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px;background:#1a1a1a;border-bottom:1px solid #333}
+#kbody{flex:1;overflow-y:auto;padding:8px 10px 40px}
+.khelp{font-size:13px;color:#bbb;margin:4px 0 10px}
+.kq{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.kq b{width:28px;text-align:right;font-size:15px}
+.kq button{flex:1;background:#2a2a2a;color:#ddd;border:1px solid #444;border-radius:10px;padding:0;height:46px;font-size:18px;font-weight:600}
+.kq button.on{background:#00c853;color:#000;border-color:#00e676}
+details{margin-top:14px;font-size:14px}
+details button{margin-top:6px}
