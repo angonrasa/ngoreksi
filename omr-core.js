@@ -9,7 +9,8 @@
   const G = [lat(145.16, 40.4, 5), lat(401.42, 39.37, 5), lat(650.32, 39.3, 5)];
   const MARK_T = 0.06;   // selisih kegelapan bubble vs bubble kosong di soal yang sama (pensil tipis ~0.1-0.2, hitam pekat >0.5)
   const MIN_ALIGN = 0.03; // kesejajaran minimum; di bawah ini hasil dianggap tidak valid (salah pojok)
-  const MARK_T_ID = 0.2;  // kolom ID lebih ketat: di dekat garis kotak ID sering ada bercak/bayangan
+  const MARK_T_ID = 0.10; // kolom ID sedikit lebih ketat dari jawaban (bercak dekat garis kotak ID), tapi cukup longgar untuk pensil tipis
+  const ID_STRONG = 0.20; // isian ID di bawah ini dianggap samar => hasil diberi tanda supaya dicek guru
   const DOUBLE_R = 0.6;  // pilihan kedua >= 60% pilihan teratas => ganda
 
   function qPos(k) {
@@ -195,11 +196,12 @@
     // Isian dibaca RELATIF terhadap bubble lain di soal yang sama (bukan terhadap kertas global),
     // sehingga arsiran pensil tipis tetap terdeteksi dan bayangan/cahaya tak rata tidak ikut terhitung.
     // Tiap soal: pembanding = rata-rata 2 bubble paling terang (bubble kosong); gelap = (pembanding - bubble) / pembanding.
-    const readRow = (xs, ys) => {
-      const m = xs.map((x, i) => disk(gray, w, h, Hm, x, ys[i], cr));
+    const rawRow = (xs, ys) => xs.map((x, i) => disk(gray, w, h, Hm, x, ys[i], cr));
+    const relRow = (m) => {
       const br = m.slice().sort((a, b) => b - a), base = (br[0] + br[1]) / 2;
       return m.map((v) => Math.max(0, (base - v) / base));
     };
+    const readRow = (xs, ys) => relRow(rawRow(xs, ys));
     const answers = [], vals = [], flags = [];
     for (let k = 1; k <= 50; k++) {
       const p = qPos(k), v = readRow(p.ys.map(() => p.x), p.ys);
@@ -210,14 +212,24 @@
       else if (sec >= MARK_T && sec >= DOUBLE_R * top) { a = '*'; f = 'ganda'; }
       answers.push(a); vals.push(v); flags.push(f);
     }
-    let id = '';
+    let id = '', idWeak = false;
     for (let p = 0; p < 5; p++) {
-      const v = readRow(Array.from({ length: 10 }, (_, d) => idX(d)), Array(10).fill(G[0][p]));
+      const m = rawRow(Array.from({ length: 10 }, (_, d) => idX(d)), Array(10).fill(G[0][p]));
+      const v = relRow(m);
       const idx = v.map((_, i) => i).sort((a, b) => v[b] - v[a]);
-      id += v[idx[0]] < MARK_T_ID || v[idx[1]] >= MARK_T_ID && v[idx[1]] >= DOUBLE_R * v[idx[0]] ? '?' : idx[0];
+      let bad = v[idx[0]] < MARK_T_ID || v[idx[1]] >= MARK_T_ID && v[idx[1]] >= DOUBLE_R * v[idx[0]];
+      if (!bad) {
+        // kontras lokal: isian harus lebih gelap dari bubble tetangga terdekatnya (kolom fisik di kiri/kanan),
+        // supaya bayangan/gradasi cahaya di sepanjang baris ID tidak dibaca sebagai angka
+        const c = idx[0], pi = (10 - c) % 10;
+        const nb = [pi - 1, pi + 1].filter((j) => j >= 0 && j < 10).map((j) => m[(10 - j) % 10]), b = Math.max(...nb);
+        if ((b - m[c]) / b < MARK_T_ID) bad = true;
+      }
+      if (bad) id += '?';
+      else { id += idx[0]; if (v[idx[0]] < ID_STRONG) idWeak = true; }
     }
     const align = o.score / paper; // kontras cincin bubble relatif terhadap kertas; ~0 bila grid tidak cocok
-    return { answers, flags, vals, id, Hm, rotation: o.r, orientScore: o.score, align, aligned: align >= MIN_ALIGN, paper, quad };
+    return { answers, flags, vals, id, idWeak, Hm, rotation: o.r, orientScore: o.score, align, aligned: align >= MIN_ALIGN, paper, quad };
   }
 
   function quadOK(q, w, h) {
