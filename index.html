@@ -3,37 +3,80 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Scan lembar jawaban</title>
+<title>Ngoreksi LJK</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div id="top" class="row">
-  <button id="again">Buka kamera</button>
-  <label class="btn">Dari foto<input id="f" type="file" accept="image/*"></label>
-  <button id="keyBtn" class="sec">Kunci jawaban</button>
-  <button id="done" class="sec hide">Tutup hasil</button>
-</div>
 <div id="msg"></div>
-<div id="sum"></div>
-<canvas id="cv" class="hide"></canvas>
-<div id="grid"></div>
+<main id="home">
+  <header class="bar"><div class="brandbox"><b class="brand">Ngoreksi LJK</b><small class="by">by angonrasa</small></div><button id="clsChip" class="chip"><small>Kelas aktif · ketuk untuk ganti</small><span><span id="clsName">Kelas 1</span> ▾</span></button></header>
+  <section class="steps">
+    <button id="keyBtn" class="card"><i class="step">1</i><span class="ct"><b>Kunci jawaban</b><small id="kVal">0/50</small></span><em id="kGo" class="go">Isi ›</em></button>
+  </section>
+  <button id="again" class="bubble"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Scan</span><small>2 · Ketuk di sini</small></button>
+  <p class="sub">Arahkan kamera ke lembar jawaban. Foto terambil otomatis saat 4 pojok terlihat.</p>
+  <div class="pad"><label class="btn blk"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 16l-5-5-9 9"/></svg>Pilih foto dari galeri<input id="f" type="file" accept="image/*"></label></div>
+  <section class="steps">
+    <button id="listBtn" class="card"><i class="step">3</i><span class="ct"><b>Hasil &amp; nilai</b><small id="rVal">0 lembar</small></span><em class="go">Lihat ›</em></button>
+    <button id="lastRow" class="card slim hide"><span class="ct"><b id="lastT"></b><small>Scan terakhir · ketuk untuk lihat</small></span><b id="lastS" class="sc"></b></button>
+    <button id="xlsHome" class="btn pri blk hide"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Unduh nilai (Excel)</button>
+  </section>
+</main>
+<main id="result">
+  <header class="bar"><button id="rback" class="btn sm">‹ Kembali</button><button id="del" class="btn dng sm"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Hapus hasil ini</button></header>
+  <div id="sum"></div>
+  <details id="dAns" class="acc"><summary>Lihat semua jawaban</summary><p class="khelp">Ketuk kotak soal untuk mengoreksi jawabannya.</p><div id="grid"></div></details>
+  <details id="dPhoto" class="acc hide"><summary>Lihat foto lembar</summary><canvas id="cv" class="hide"></canvas></details>
+  <footer class="dock"><button id="done" class="btn">Selesai</button><button id="next" class="btn pri"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Scan lembar berikut</button></footer>
+</main>
 <div id="keypanel">
-  <div id="khead"><b id="kcount">Kunci jawaban</b><span><button id="kclear" class="sec">Hapus semua</button> <button id="kok">Selesai</button></span></div>
+  <div id="khead"><b id="kcount">Kunci jawaban</b><span id="kprog"></span><div class="pbar"><i id="kfill"></i></div></div>
   <div id="kbody">
-    <p class="khelp">Ketuk huruf jawaban yang benar untuk tiap soal. Ketuk lagi untuk membatalkan. Soal yang tidak dikosongkan dianggap tidak dinilai.</p>
+    <button id="kcopy" class="btn blk"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg>Salin kunci dari kelas lain</button>
+    <p class="khelp">Ketuk huruf jawaban yang benar untuk tiap soal. Ketuk lagi untuk membatalkan. Soal yang dibiarkan kosong tidak dinilai.</p>
     <div id="klist"></div>
-    <details><summary>Punya kunci dalam bentuk teks? Tempel di sini</summary>
+    <details><summary>Cara lain mengisi kunci</summary>
       <textarea id="kpaste" rows="2" placeholder="Contoh: ABCDEABCDE... (50 huruf)"></textarea>
-      <button id="kpasteok" class="sec">Pakai teks ini</button>
+      <button id="kpasteok" class="btn blk">Pakai teks ini</button>
     </details>
+    <button id="kclear" class="btn dng blk"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Hapus semua kunci</button>
+  </div>
+  <div id="kfoot"><button id="kok" class="btn pri blk"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Selesai</button><small>Kunci tersimpan otomatis</small></div>
+</div>
+<div id="listpanel">
+  <div id="lhead"><button id="clsBtn" class="btn sm">Kelas ▾</button><button id="lok" class="btn pri sm">Tutup</button></div>
+  <div id="lacts"><button id="xlsBtn" class="btn pri blk"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Unduh nilai (Excel)</button><div class="two"><button id="rosBtn" class="btn">Daftar siswa</button><button id="lclear" class="btn dng"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Hapus semua</button></div></div>
+  <div id="lbody"></div>
+</div>
+<div id="clspanel">
+  <div id="chead"><b>Pilih kelas</b><button id="cok" class="btn sm">Tutup</button></div>
+  <div id="cbody">
+    <p class="khelp">Ketuk nama kelas untuk memakainya.</p>
+    <div id="clist"></div>
+    <button id="cnew" class="btn pri blk"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Tambah kelas baru</button>
+    <div class="two"><button id="cren" class="btn">Ganti nama</button><button id="cdel" class="btn dng"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Hapus kelas</button></div>
+    <p id="cactcap" class="khelp"></p>
+    <p class="khelp">Tiap kelas punya hasil scan dan daftar siswa sendiri, jadi nomor absen yang sama di kelas berbeda tidak bentrok. Kunci jawaban juga terpisah per kelas. Kalau ujiannya sama, pakai tombol "Salin kunci dari kelas lain" di panel kunci.</p>
   </div>
 </div>
+<div id="rosterpanel">
+  <div id="rhead"><b>Daftar siswa</b><button id="rsave" class="btn pri sm"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Simpan</button></div>
+  <div id="rbody">
+    <p class="khelp">Opsional. Satu siswa per baris: nomor lalu nama, misalnya <b>1 Ahmad Fauzi</b> atau <b>1,Ahmad Fauzi</b>. Salin dua kolom dari Excel lalu tempel di sini juga bisa. Nomor = angka yang dibulatkan siswa di kotak ID (00001 dan 1 dianggap sama).</p>
+    <textarea id="rtext" rows="14" placeholder="1 Ahmad Fauzi&#10;2 Siti Aminah&#10;3 ..."></textarea>
+    <label class="btn blk">Ambil dari file .csv / .txt<input id="rfile" type="file" accept=".csv,.txt,text/*"></label><div class="two"><button id="rcancel" class="btn">Batal</button><button id="rclear" class="btn dng">Kosongkan</button></div>
+  </div>
+</div>
+<div id="qedit">
+  <div id="qbox"><p id="qtitle"></p><div id="qopts"></div><button id="qcancel" class="btn blk">Batal</button></div>
+</div>
 <div id="cam">
-  <button id="close">Tutup</button>
+  <button id="close">✕ Tutup</button>
   <div id="stage"><video id="vid" playsinline muted autoplay></video><canvas id="ov"></canvas></div>
   <div id="hint"></div><div id="bar"></div>
 </div>
 <script src="omr-core.js"></script>
+<script src="xlsx-mini.js"></script>
 <script>
 const $ = (id) => document.getElementById(id);
 const cv = $('cv'), ctx = cv.getContext('2d'), vid = $('vid'), ov = $('ov'), octx = ov.getContext('2d');
@@ -42,6 +85,10 @@ const STABLE = 6;        // frame stabil berturut-turut sebelum ambil otomatis
 const DETECT_W = 512;    // lebar gambar untuk deteksi live (lebih kecil = lebih ringan)
 const INTERVAL = 150;    // ms antar deteksi
 let KEY = Array(50).fill(''), badgeOn = true;
+let SESSION = [];        // hasil scan di kelas yang aktif (disimpan di localStorage)
+let CLS = { cur: 'k1', list: [{ id: 'k1', name: 'Kelas 1' }] };  // daftar kelas
+let ROSTER = {};         // daftar siswa kelas aktif: { nomor: nama }
+let editing = -1;
 let live = false, busy = false, stream = null, prev = null, stable = 0, last = null, shot = null, gbuf = null;
 
 function gray(c, out) {
@@ -50,22 +97,31 @@ function gray(c, out) {
   for (let i = 0, j = 0; i < w * h; i++, j += 4) g[i] = (d[j] * 77 + d[j + 1] * 150 + d[j + 2] * 29) >> 8;
   return g;
 }
-function msg(t, err) { $('hint').textContent = t; $('msg').textContent = t; $('msg').className = err ? 'err' : ''; }
+function msg(t, err) {
+  $('hint').textContent = t;
+  if (err || /^Tersimpan/.test(t)) { const m = $('msg'); m.className = ''; void m.offsetWidth; m.textContent = t; m.className = 'toast' + (err ? ' err' : ''); }
+}
 
 
 /* ---- kunci jawaban: panel ketuk A-E ---- */
-function saveKey() { try { localStorage.setItem('omrKey2', KEY.map((k) => k || '-').join('')); } catch (e) {} }
+const keyKey = () => 'omrKey2:' + CLS.cur;   // kunci jawaban disimpan per kelas
+function saveKey() { try { localStorage.setItem(keyKey(), KEY.map((k) => k || '-').join('')); } catch (e) {} }
 function loadKey() {
+  KEY = Array(50).fill('');
   try {
-    const v = localStorage.getItem('omrKey2');
+    let v = localStorage.getItem(keyKey()), legacy = false;
+    if (v === null && CLS.cur === 'k1') { v = localStorage.getItem('omrKey2'); legacy = v !== null; } // kunci versi lama (satu untuk semua) -> Kelas 1
     if (v) KEY = Array.from({ length: 50 }, (_, i) => ('ABCDE'.includes(v[i]) ? v[i] : ''));
-    else { const o = (localStorage.getItem('omrKey') || '').toUpperCase().replace(/[^A-E]/g, ''); KEY = Array.from({ length: 50 }, (_, i) => o[i] || ''); }
+    if (legacy) saveKey();
   } catch (e) {}
 }
 const keyCount = () => KEY.filter(Boolean).length;
 function updKeyUI() {
-  $('kcount').textContent = 'Kunci jawaban (' + keyCount() + '/50)';
-  $('keyBtn').textContent = 'Kunci jawaban (' + keyCount() + '/50)';
+  $('kcount').textContent = 'Kunci ' + curName();
+  $('kprog').textContent = keyCount() + ' dari 50 soal terisi';
+  $('kfill').style.width = keyCount() * 2 + '%';
+  renderHome();
+  document.querySelectorAll('#klist .kq').forEach((row, i) => row.classList.toggle('done', !!KEY[i]));
   document.querySelectorAll('#klist .kq').forEach((row, i) => row.querySelectorAll('button').forEach((b, j) => b.classList.toggle('on', KEY[i] === 'ABCDE'[j])));
 }
 function buildKey() {
@@ -87,11 +143,270 @@ function closeKey() { $('keypanel').style.display = 'none'; if (last) show(); }
 $('keyBtn').onclick = openKey;
 $('kok').onclick = () => { if (history.state && history.state.v === 'key') history.back(); else closeKey(); };
 $('kclear').onclick = () => { if (confirm('Hapus semua kunci jawaban?')) { KEY = Array(50).fill(''); saveKey(); updKeyUI(); } };
+$('kcopy').onclick = () => {
+  const o = CLS.list.filter((c) => c.id !== CLS.cur);
+  if (!o.length) { alert('Belum ada kelas lain.'); return; }
+  const cnt = (c) => { try { return (localStorage.getItem('omrKey2:' + c.id) || '').replace(/-/g, '').length; } catch (e) { return 0; } };
+  const v = parseInt(prompt('Salin kunci dari kelas nomor berapa?\n' + o.map((c, i) => (i + 1) + '. ' + c.name + ' (' + cnt(c) + '/50)').join('\n')), 10);
+  if (!(v >= 1 && v <= o.length)) return;
+  const src = localStorage.getItem('omrKey2:' + o[v - 1].id);
+  if (!src || !cnt(o[v - 1])) { alert('Kelas itu belum punya kunci.'); return; }
+  if (keyCount() && !confirm('Kunci ' + curName() + ' yang sekarang akan ditimpa. Lanjut?')) return;
+  KEY = Array.from({ length: 50 }, (_, i) => ('ABCDE'.includes(src[i]) ? src[i] : '')); saveKey(); updKeyUI();
+};
 $('kpasteok').onclick = () => {
   const t = $('kpaste').value.toUpperCase().replace(/[^A-E]/g, '');
   KEY = Array.from({ length: 50 }, (_, i) => t[i] || ''); saveKey(); updKeyUI(); $('kpaste').value = '';
 };
-loadKey(); buildKey();
+
+/* ---- sesi: simpan tiap hasil scan, bisa dilihat & dikoreksi lagi ---- */
+const FC = { ok: 'o', kosong: 'k', ganda: 'g', edit: 'e' }, FR = { o: 'ok', k: 'kosong', g: 'ganda', e: 'edit' };
+const okFlag = (f) => f === 'ok' || f === 'edit';
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const sessKey = () => 'omrSess:' + CLS.cur, rosKey = () => 'omrRos:' + CLS.cur;
+function saveMeta() { try { localStorage.setItem('omrMeta1', JSON.stringify(CLS)); } catch (e) {} }
+function loadMeta() {
+  try { const m = JSON.parse(localStorage.getItem('omrMeta1')); if (m && m.list && m.list.length && m.list.some((c) => c.id === m.cur)) { CLS = m; return; } } catch (e) {}
+  CLS = { cur: 'k1', list: [{ id: 'k1', name: 'Kelas 1' }] };
+  try { const old = localStorage.getItem('omrSession1'); if (old) localStorage.setItem('omrSess:k1', old); } catch (e) {} // pindahkan data versi sebelumnya
+  saveMeta();
+}
+const curName = () => (CLS.list.find((c) => c.id === CLS.cur) || {}).name || 'Kelas';
+function saveRoster() { try { localStorage.setItem(rosKey(), JSON.stringify(ROSTER)); } catch (e) {} }
+function loadRoster() { try { ROSTER = JSON.parse(localStorage.getItem(rosKey()) || '{}') || {}; } catch (e) { ROSTER = {}; } }
+const rosCount = () => Object.keys(ROSTER).length;
+const rosterName = (id) => (id.includes('?') ? '' : ROSTER[String(parseInt(id, 10))] || '');
+const pad5 = (n) => String(n).padStart(5, '0');
+function saveSession() {
+  try {
+    localStorage.setItem(sessKey(), JSON.stringify(SESSION.map((e) => ({ i: e.id, a: e.answers.join(''), f: e.flags.map((x) => FC[x] || 'o').join(''), t: e.t }))));
+  } catch (e) {}
+  updListBtn();
+}
+function loadSession() {
+  try {
+    const v = JSON.parse(localStorage.getItem(sessKey()) || '[]');
+    SESSION = v.map((o) => ({ id: o.i, answers: o.a.split(''), flags: o.f.split('').map((x) => FR[x] || 'ok'), t: o.t }));
+  } catch (e) { SESSION = []; }
+}
+function updListBtn() { renderHome(); }
+function renderHome() {
+  $('clsName').textContent = curName();
+  const n = keyCount(); $('kVal').textContent = n ? n + ' dari 50 soal terisi' : 'Belum diisi. Isi dulu sebelum scan';
+  $('keyBtn').classList.toggle('need', !n); $('kGo').textContent = n ? 'Ubah ›' : 'Isi ›';
+  $('rVal').textContent = SESSION.length ? SESSION.length + ' lembar sudah di-scan' : 'Belum ada lembar di-scan';
+  const L = SESSION[SESSION.length - 1];
+  $('lastRow').classList.toggle('hide', !L); $('xlsHome').classList.toggle('hide', !SESSION.length);
+  if (L) { const t = tally(L), nm = rosterName(L.id); $('lastT').textContent = L.id + (nm ? ' ' + nm : ''); $('lastS').textContent = t.nk ? t.benar + '/' + t.nk : ''; $('lastRow').onclick = () => viewEntry(L); }
+}
+function tally(r) {
+  let benar = 0, nk = 0;
+  r.answers.forEach((a, i) => { const k = KEY[i]; if (k) { nk++; if (a === k) benar++; } });
+  return { benar, nk };
+}
+const isDup = (e) => !e.id.includes('?') && SESSION.some((o) => o !== e && o.id === e.id);
+
+function addToSession(res) {
+  res.t = Date.now();
+  if (!res.id.includes('?')) {
+    const j = SESSION.findIndex((o) => o.id === res.id);
+    if (j >= 0) {
+      const t = tally(SESSION[j]);
+      const ganti = confirm('ID ' + res.id + ' sudah pernah di-scan' + (t.nk ? ' (benar ' + t.benar + ' dari ' + t.nk + ')' : '') + '.\n\nOK = ganti dengan hasil baru\nBatal = simpan sebagai tambahan (ditandai kembar)');
+      if (ganti) { SESSION[j] = res; saveSession(); return; }
+    }
+  }
+  SESSION.push(res); saveSession();
+}
+
+function renderList() {
+  const b = $('lbody'); b.innerHTML = '';
+  $('clsBtn').textContent = curName() + ' ▾';
+  const nr = rosCount();
+  let stat = SESSION.length + ' lembar di-scan';
+  let missHtml = '';
+  if (nr) {
+    const seen = new Set(SESSION.filter((e) => !e.id.includes('?')).map((e) => String(parseInt(e.id, 10))).filter((k) => ROSTER[k]));
+    const miss = Object.keys(ROSTER).sort((a, c) => a - c).filter((k) => !seen.has(k));
+    stat += ' · daftar siswa ' + nr + ' · belum di-scan ' + miss.length;
+    if (miss.length) missHtml = '<details><summary>Belum di-scan (' + miss.length + ')</summary><div class="miss">' + miss.map((k) => k + ' ' + esc(ROSTER[k])).join('<br>') + '</div></details>';
+  } else stat += ' · daftar siswa belum diisi (opsional)';
+  b.innerHTML = '<p class="lstat">' + stat + '</p>' + missHtml;
+  for (let n = SESSION.length - 1; n >= 0; n--) {
+    const e = SESSION[n], t = tally(e), nm = rosterName(e.id);
+    const g = e.flags.filter((f) => f === 'ganda').length, k = e.answers.filter((a) => a === '-').length;
+    const w = [];
+    if (e.id.includes('?')) w.push('ID tidak terbaca');
+    else if (nr && !nm) w.push('ID tidak ada di daftar');
+    if (isDup(e)) w.push('ID kembar');
+    if (g) w.push(g + ' ganda');
+    const row = document.createElement('div'); row.className = 'li';
+    row.innerHTML = '<span class="no">' + (n + 1) + '</span><b>' + e.id + (nm ? '<span class="nm">' + esc(nm) + '</span>' : '') + '</b><span class="sc">' + (t.nk ? t.benar + '/' + t.nk : '-') + '</span><small>kosong ' + k + (w.length ? ' · <i>⚠ ' + w.join(', ') + '</i>' : '') + '</small>';
+    row.onclick = () => viewEntry(e);
+    b.appendChild(row);
+  }
+}
+function openList() {
+  renderList();
+  if (!history.state || history.state.v !== 'list') history.pushState({ v: 'list' }, '');
+  $('listpanel').style.display = 'flex';
+}
+function closeList() { ['listpanel', 'clspanel', 'rosterpanel'].forEach((id) => ($(id).style.display = 'none')); }
+$('listBtn').onclick = openList;
+$('lok').onclick = () => { if (history.state && history.state.v === 'list') history.back(); else closeList(); };
+$('lclear').onclick = () => {
+  if (!SESSION.length) return;
+  if (confirm('Hapus SEMUA ' + SESSION.length + ' hasil scan di ' + curName() + '? Tidak bisa dikembalikan.')) { SESSION = []; saveSession(); renderList(); }
+};
+
+/* ---- kelas: tiap kelas punya hasil scan & daftar siswa sendiri ---- */
+const CKSVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
+function renderCls() {
+  const l = $('clist'); l.innerHTML = '';
+  $('cactcap').textContent = '"Ganti nama" dan "Hapus kelas" berlaku untuk kelas yang sedang dipakai: ' + curName() + '.';
+  CLS.list.forEach((c) => {
+    let n = 0; try { n = JSON.parse(localStorage.getItem('omrSess:' + c.id) || '[]').length; } catch (e) {}
+    const on = c.id === CLS.cur, row = document.createElement('div'); row.className = 'cls' + (on ? ' on' : '');
+    row.innerHTML = '<span class="rad">' + CKSVG + '</span><span class="ct"><b>' + esc(c.name) + '</b><small>' + n + ' lembar di-scan</small></span><em class="go">' + (on ? 'Dipakai' : 'Pakai ›') + '</em>';
+    row.onclick = () => { switchClass(c.id); $('clspanel').style.display = 'none'; };
+    l.appendChild(row);
+  });
+}
+function switchClass(id) {
+  if (id !== CLS.cur) { CLS.cur = id; saveMeta(); loadKey(); updKeyUI(); loadSession(); loadRoster(); updListBtn(); clearResult(); }
+  renderList();
+}
+$('clsBtn').onclick = () => { renderCls(); $('clspanel').style.display = 'flex'; };
+$('cok').onclick = () => { $('clspanel').style.display = 'none'; };
+$('cnew').onclick = () => {
+  const n = prompt('Nama kelas (mis. 7A):'); if (!n || !n.trim()) return;
+  const id = 'k' + Date.now(); CLS.list.push({ id, name: n.trim() }); saveMeta(); switchClass(id); $('clspanel').style.display = 'none';
+};
+$('cren').onclick = () => {
+  const n = prompt('Nama baru untuk kelas ini:', curName()); if (!n || !n.trim()) return;
+  CLS.list.find((c) => c.id === CLS.cur).name = n.trim(); saveMeta(); updListBtn(); updKeyUI(); renderCls(); renderList();
+};
+$('cdel').onclick = () => {
+  if (CLS.list.length < 2) { alert('Minimal harus ada satu kelas.'); return; }
+  if (!confirm('Hapus kelas "' + curName() + '" beserta ' + SESSION.length + ' hasil scan dan daftar siswanya? Tidak bisa dikembalikan.')) return;
+  const id = CLS.cur;
+  try { localStorage.removeItem('omrSess:' + id); localStorage.removeItem('omrRos:' + id); localStorage.removeItem('omrKey2:' + id); } catch (e) {}
+  CLS.list = CLS.list.filter((c) => c.id !== id); CLS.cur = CLS.list[0].id; saveMeta();
+  loadKey(); updKeyUI(); loadSession(); loadRoster(); updListBtn(); clearResult(); renderCls(); renderList();
+};
+
+/* ---- daftar siswa (nomor -> nama), opsional ---- */
+function parseRoster(t) {
+  const R = {}; let skip = 0, dup = 0;
+  t.split(/\r?\n/).forEach((ln) => {
+    if (!ln.trim()) return;
+    let num = '', nm = '';
+    const d = ln.includes('\t') ? '\t' : ln.includes(';') ? ';' : ln.includes(',') ? ',' : null;
+    if (d) { const p = ln.split(d).map((x) => x.trim().replace(/^["']+|["']+$/g, '')); num = p[0]; nm = p[1] || ''; }
+    else { const m = ln.match(/^\s*(\d+)(?:\s*[.:)\-]\s*|\s+)(.+)$/); if (m) { num = m[1]; nm = m[2].trim(); } }
+    if (!/^\d{1,5}$/.test(num) || !nm) { skip++; return; }
+    const k = String(parseInt(num, 10)); if (R[k]) dup++; R[k] = nm;
+  });
+  return { R, skip, dup };
+}
+$('rosBtn').onclick = () => {
+  $('rtext').value = Object.keys(ROSTER).sort((a, c) => a - c).map((k) => k + ' ' + ROSTER[k]).join('\n');
+  $('rosterpanel').style.display = 'flex';
+};
+$('rcancel').onclick = () => { $('rosterpanel').style.display = 'none'; };
+$('rsave').onclick = () => {
+  const { R, skip, dup } = parseRoster($('rtext').value);
+  if (!Object.keys(R).length) { alert('Tidak ada baris yang terbaca. Tiap baris harus diawali nomor, lalu nama.'); return; }
+  ROSTER = R; saveRoster(); $('rosterpanel').style.display = 'none'; renderList();
+  alert(Object.keys(R).length + ' siswa tersimpan' + (skip ? '; ' + skip + ' baris dilewati (tidak diawali nomor)' : '') + (dup ? '; ' + dup + ' nomor muncul dua kali (dipakai yang terakhir)' : '') + '.');
+};
+$('rclear').onclick = () => { if (confirm('Kosongkan daftar siswa kelas ini?')) { ROSTER = {}; saveRoster(); $('rosterpanel').style.display = 'none'; renderList(); } };
+$('rfile').onchange = (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader(); r.onload = () => { $('rtext').value = String(r.result); }; r.readAsText(f); e.target.value = '';
+};
+
+/* ---- ekspor xlsx: nomor, ID, nama, jumlah PG benar ---- */
+function exportXlsx() {
+  if (!keyCount()) { alert('Isi kunci jawaban dulu, supaya jumlah benar bisa dihitung.'); return; }
+  if (!SESSION.length && !rosCount()) { alert('Belum ada hasil scan.'); return; }
+  const nr = rosCount();
+  const note = (e) => {
+    const w = [];
+    if (e.id.includes('?')) w.push('ID tidak terbaca');
+    else if (nr && !rosterName(e.id)) w.push('ID tidak ada di daftar');
+    if (isDup(e)) w.push('ID kembar');
+    const g = e.flags.filter((f) => f === 'ganda').length; if (g) w.push(g + ' soal ganda belum dikoreksi');
+    return w.join('; ');
+  };
+  const rows = [['No', 'ID', 'Nama', 'PG Benar (dari ' + keyCount() + ' soal)', 'Catatan']];
+  if (nr) {
+    const used = new Set();
+    Object.keys(ROSTER).map(Number).sort((a, c) => a - c).forEach((n) => {
+      const hits = SESSION.filter((e) => !e.id.includes('?') && parseInt(e.id, 10) === n);
+      if (!hits.length) rows.push([n, pad5(n), ROSTER[n], '', 'belum di-scan']);
+      hits.forEach((e) => { used.add(e); rows.push([n, pad5(n), ROSTER[n], tally(e).benar, note(e)]); });
+    });
+    SESSION.filter((e) => !used.has(e)).forEach((e) => rows.push(['', e.id, '', tally(e).benar, note(e)]));
+  } else {
+    SESSION.slice().sort((a, c) => (a.id < c.id ? -1 : a.id > c.id ? 1 : 0)).forEach((e, i) => rows.push([i + 1, e.id, '', tally(e).benar, note(e)]));
+  }
+  const bytes = XLSXMINI.build(rows, curName(), [6, 10, 32, 22, 34]);
+  const d = new Date(), tgl = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const fn = 'PG_' + curName().replace(/[^\w\-]+/g, '_') + '_' + tgl + '.xlsx';
+  const u = URL.createObjectURL(new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
+  const a = document.createElement('a'); a.href = u; a.download = fn; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(u), 5000);
+  const skipN = rows.slice(1).filter((r) => r[4]).length;
+  alert('File ' + fn + ' diunduh (' + (rows.length - 1) + ' baris' + (skipN ? ', ' + skipN + ' baris punya catatan, cek kolom Catatan' : '') + ').');
+}
+$('xlsBtn').onclick = exportXlsx;
+function viewEntry(e) {
+  closeList(); history.replaceState({ v: 'result' }, '');
+  last = e; shot = null; badgeOn = true;
+  $('done').classList.remove('hide'); document.body.classList.add('res');
+  msg('Hasil tersimpan. Ketuk kotak soal untuk mengoreksi.'); show(); window.scrollTo(0, 0);
+}
+
+/* ---- koreksi manual: ketuk soal atau ID ---- */
+(function buildQopts() {
+  const o = $('qopts');
+  [...'ABCDE', '-'].forEach((v) => {
+    const b = document.createElement('button'); b.textContent = v === '-' ? 'Kosong' : v; b.dataset.v = v;
+    if (v === '-') b.className = 'kos';
+    b.onclick = () => setAns(v);
+    o.appendChild(b);
+  });
+})();
+function editQ(i) {
+  if (!last) return; editing = i;
+  const a = last.answers[i];
+  $('qtitle').textContent = 'Soal ' + (i + 1) + ' — terbaca: ' + ({ '-': 'kosong', '*': 'ganda' }[a] || a) + (KEY[i] ? ' · kunci: ' + KEY[i] : '');
+  document.querySelectorAll('#qopts button').forEach((b) => b.classList.toggle('on', b.dataset.v === a));
+  $('qedit').style.display = 'flex';
+}
+function closeQ() { $('qedit').style.display = 'none'; editing = -1; }
+function setAns(v) {
+  if (!last || editing < 0) return;
+  last.answers[editing] = v; last.flags[editing] = 'edit';
+  saveSession(); closeQ(); show();
+}
+$('qcancel').onclick = closeQ;
+$('qedit').onclick = (e) => { if (e.target.id === 'qedit') closeQ(); };
+function editId() {
+  if (!last) return;
+  const v = prompt('ID siswa (5 digit angka):', last.id.includes('?') ? '' : last.id);
+  if (v === null) return;
+  const d = v.replace(/\D/g, '');
+  if (d.length !== 5) { alert('ID harus tepat 5 digit angka.'); return; }
+  last.id = d; saveSession(); show();
+}
+function delCur() {
+  if (!confirm('Hapus hasil scan ini dari daftar?')) return;
+  const i = SESSION.indexOf(last);
+  if (i >= 0) { SESSION.splice(i, 1); saveSession(); }
+  goBack();
+}
 
 /* ---- navigasi: tombol Back HP menutup kamera / hasil dulu, tidak langsung keluar dari app ---- */
 history.replaceState({ v: 'home' }, '');
@@ -99,6 +414,8 @@ window.addEventListener('popstate', (e) => {
   const v = (e.state && e.state.v) || 'home';
   if (live || $('cam').style.display === 'flex') stopCam();
   if ($('keypanel').style.display === 'flex') closeKey();
+  if (($('listpanel').style.display === 'flex' || $('clspanel').style.display === 'flex' || $('rosterpanel').style.display === 'flex') && v !== 'list') closeList();
+  if ($('qedit').style.display === 'flex') closeQ();
   if (v === 'home') clearResult();
 });
 function goBack() { if (history.state && history.state.v !== 'home') history.back(); else { stopCam(); clearResult(); } }
@@ -106,8 +423,7 @@ function goBack() { if (history.state && history.state.v !== 'home') history.bac
 function clearResult() {
   last = null; shot = null;
   cv.classList.add('hide'); $('sum').innerHTML = ''; $('grid').innerHTML = '';
-  $('done').classList.add('hide'); $('again').textContent = 'Buka kamera';
-  msg('Tekan "Buka kamera" untuk mulai scan.');
+  $('done').classList.add('hide'); document.body.classList.remove('res');
   window.scrollTo(0, 0);
 }
 
@@ -176,16 +492,25 @@ function analyse(c) {
   try { res = OMR.process(gray(c), c.width, c.height); } catch (e) { msg(e.message, true); return; }
   if (!history.state || history.state.v !== 'result') history.pushState({ v: 'result' }, '');
   show1(c, res);
-  if (!res.aligned) msg('Peringatan: grid tidak cocok dengan lembar, kemungkinan pojok salah terbaca. Foto ulang lebih tegak.', true);
+  if (!res.aligned) msg('Peringatan: grid tidak cocok dengan lembar, kemungkinan pojok salah terbaca. Hasil ini TIDAK disimpan. Foto ulang lebih tegak.', true);
+}
+// nomor absen/urut maks 3 digit: kolom kosong berurutan di depan dianggap 0, asal sisanya terbaca penuh (??007 -> 00007)
+function fixId(res) {
+  const m = res.id.match(/^(\?{2,4})(\d+)$/);
+  if (m) { res.id = '0'.repeat(m[1].length) + m[2]; res.autoZero = true; }
 }
 function show1(c, res) {
-  badgeOn = true; shot = c; last = res; cv.classList.remove('hide'); cv.width = c.width; cv.height = c.height;
-  $('again').textContent = 'Scan lagi'; $('done').classList.remove('hide');
-  msg('Selesai. Cek tiap soal sebelum dipercaya.'); show(); $('sum').scrollIntoView();
+  badgeOn = true; shot = c; last = res;
+  if (res.aligned) { fixId(res); addToSession(res); } // hasil yang grid-nya tidak cocok tidak disimpan
+  cv.classList.remove('hide'); cv.width = c.width; cv.height = c.height;
+  $('done').classList.remove('hide'); document.body.classList.add('res');
+  msg('Tersimpan'); show(); $('sum').scrollIntoView();
 }
 
-function show() {
-  const r = last, K = KEY;
+// gambar foto lembar + lingkaran penanda + angka besar (hanya untuk hasil yang baru di-scan)
+function drawPhoto(r, benar, nk) {
+  const K = KEY;
+  cv.classList.remove('hide');
   const xs = r.quad.map((p) => p.x), ys = r.quad.map((p) => p.y), qw = Math.max(...xs) - Math.min(...xs), qh = Math.max(...ys) - Math.min(...ys);
   // potong tampilan ke area lembar (4 pojok + sedikit margin) supaya bubble lebih besar dan jelas
   const padx = qw * 0.06, pady = qh * 0.06;
@@ -199,20 +524,12 @@ function show() {
   };
   r.answers.forEach((a, i) => {
     const p = OMR.qPos(i + 1), idx = 'ABCDE'.indexOf(a), k = K[i], ki = 'ABCDE'.indexOf(k || '');
-    if (idx >= 0) ring(p.ys[idx], p.x, 9, k ? (a === k ? '#00e676' : '#ff5252') : (r.flags[i] === 'ok' ? '#00e676' : '#ffab00'), 3);
+    if (idx >= 0) ring(p.ys[idx], p.x, 9, k ? (a === k ? '#00e676' : '#ff5252') : (okFlag(r.flags[i]) ? '#00e676' : '#ffab00'), 3);
     else p.ys.forEach((y) => ring(y, p.x, 5, '#ffab00', 3));
     if (ki >= 0 && a !== k) ring(p.ys[ki], p.x, 12, '#ffffff', 2); // kunci yang benar
   });
-  let benar = 0, nk = 0; const g = $('grid'); g.innerHTML = '';
-  r.answers.forEach((a, i) => {
-    const k = K[i], c = document.createElement('div'); let cls = r.flags[i] === 'ok' ? 'ok' : 'warn';
-    if (k) { nk++; if (a === k) benar++; else cls = 'bad'; }
-    c.className = 'c ' + cls;
-    c.innerHTML = '<b>' + (i + 1) + '</b><span>' + a + (k && a !== k ? ' (' + k + ')' : '') + '</span>';
-    g.appendChild(c);
-  });
   // angka benar besar di tengah lembar, tulisan kecil di bawahnya; ketuk foto untuk menyembunyikan
-  if (badgeOn || !nk) {
+  if (0 && (badgeOn || !nk)) {
     const cx = (Math.min(...xs) + Math.max(...xs)) / 2 - bx, cy = (Math.min(...ys) + Math.max(...ys)) / 2 - by;
     const bigF = Math.round(bw * 0.3), smF = Math.round(bw * 0.058), pad = bw * 0.035;
     ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
@@ -227,10 +544,41 @@ function show() {
     let y = ry + pad;
     lines.forEach((l) => { y += l[3]; ctx.font = 'bold ' + l[1] + 'px system-ui,sans-serif'; ctx.fillStyle = l[2]; ctx.fillText(l[0], cx, y); y += (l === lines[0] && nk ? bigF * 0.04 : 0); });
   }
-  $('sum').innerHTML = '<p>ID: <b>' + r.id + '</b><br><small>Di foto: hijau benar, merah salah (lingkaran putih = jawaban benar), kuning kosong atau ganda. Ketuk foto untuk menyembunyikan/menampilkan angka.</small></p>';
 }
 
-$('close').onclick = () => { goBack(); msg('Kamera ditutup.'); };
+function show() {
+  const r = last, K = KEY, { benar, nk } = tally(r), withPhoto = !!(shot && r.quad);
+  const g = $('grid'); g.innerHTML = '';
+  r.answers.forEach((a, i) => {
+    const k = K[i], c = document.createElement('div'); let cls = okFlag(r.flags[i]) ? 'ok' : 'warn';
+    if (k && a !== k) cls = 'bad';
+    c.className = 'c ' + cls;
+    c.innerHTML = '<b>' + (i + 1) + '</b><span>' + a + (k && a !== k ? ' (' + k + ')' : '') + (r.flags[i] === 'edit' ? ' ✎' : '') + '</span>';
+    c.onclick = () => editQ(i);
+    g.appendChild(c);
+  });
+  if (withPhoto) drawPhoto(r, benar, nk); else cv.classList.add('hide');
+  const idBad = r.id.includes('?'), dup = isDup(r), nm = rosterName(r.id), noList = !idBad && rosCount() && !nm;
+  const gl = r.flags.map((f, i) => (f === 'ganda' ? i : -1)).filter((i) => i >= 0), al = [];
+  if (idBad) al.push('ID tidak terbaca, ketuk ID untuk memperbaiki');
+  if (dup) al.push('ID kembar dengan lembar lain');
+  if (noList) al.push('ID tidak ada di daftar siswa ' + esc(curName()));
+  if (r.autoZero) al.push('Kolom kosong di depan dianggap 0, cek ID');
+  $('dPhoto').classList.toggle('hide', !withPhoto);
+  $('sum').innerHTML = (nk ? '<div class="ring" style="--p:' + Math.round(benar / nk * 100) + '"><b>' + benar + '</b></div><p class="of">benar dari ' + nk + ' soal</p>' : '<div class="ring off"><b>?</b></div><p class="of">Kunci jawaban belum diisi</p><button id="kfix" class="btn pri sm">Isi kunci jawaban</button>') +
+    '<div class="who"><span id="idv" class="idv' + (idBad ? ' bad' : '') + '">' + r.id + '</span><small class="tap">✎ ketuk ID untuk mengubah</small>' + (nm ? '<span class="nm">' + esc(nm) + '</span>' : '') + '</div>' +
+    '<ul class="al">' + al.map((t) => '<li class="w">' + t + '</li>').join('') +
+    (gl.length ? '<li class="w">' + gl.length + ' soal ganda, pilih jawabannya:' + gl.map((i) => ' <button class="chp" data-q="' + i + '">' + (i + 1) + '</button>').join('') + '</li>' : '') +
+    (!al.length && !gl.length ? '<li class="g">Semua terbaca jelas</li>' : '') + '</ul>';
+  $('idv').onclick = editId;
+  if (!nk) $('kfix').onclick = openKey;
+  document.querySelectorAll('#sum .chp').forEach((b) => (b.onclick = () => editQ(+b.dataset.q)));
+}
+
+$('close').onclick = goBack;
+$('del').onclick = delCur; $('rback').onclick = goBack; $('next').onclick = () => { stopCam(); start(); };
+$('clsChip').onclick = () => { renderCls(); $('clspanel').style.display = 'flex'; };
+$('xlsHome').onclick = exportXlsx;
 $('done').onclick = goBack;
 cv.onclick = () => { if (!last) return; if (!keyCount()) openKey(); else { badgeOn = !badgeOn; show(); } };
 $('again').onclick = () => { stopCam(); start(); };
@@ -244,7 +592,7 @@ $('f').onchange = (e) => {
   };
   im.src = URL.createObjectURL(file); e.target.value = '';
 };
-msg('Tekan "Buka kamera" untuk mulai scan.');
+loadMeta(); loadKey(); buildKey(); loadSession(); loadRoster(); updListBtn();
 </script>
 </body>
 </html>
