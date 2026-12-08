@@ -24,17 +24,19 @@
 
   // ---- cari penanda hitam persegi ----
   // Buffer dipakai ulang antar frame supaya kamera live tidak alokasi memori besar tiap frame.
-  let BUF = { n: 0, ii: null, dark: null, stack: null };
+  let BUF = { n: 0, ii: null, dark: null, stack: null, pix: null };
   function buffers(w, h) {
-    if (BUF.n !== w * h) BUF = { n: w * h, ii: new Uint32Array((w + 1) * (h + 1)), dark: new Uint8Array(w * h), stack: new Int32Array(w * h) };
+    if (BUF.n !== w * h) BUF = { n: w * h, ii: new Uint32Array((w + 1) * (h + 1)), dark: new Uint8Array(w * h), stack: new Int32Array(w * h), pix: new Int32Array(w * h) };
     return BUF;
   }
-  const NCAND = 12;       // kandidat penanda yang dipertimbangkan (dulu hanya 6 => pojok asli bisa terbuang)
+  const CORNER_MIN = 0.60; // minimal isi 4 sudut kotak pembatas (kotak asli >=0.64 di foto uji, bubble bulat terisi <=0.53)
+  const NCAND = 14;       // kandidat penanda yang dipertimbangkan (dulu hanya 6 => pojok asli bisa terbuang)
   const MAX_RATIO = 1.22; // rasio sisi lembar (maks/min) yang masih dianggap wajar (asli ~1.04-1.1)
 
   function squares(gray, w, h) {
-    const win = Math.max(15, Math.round(Math.min(w, h) / 40)) | 1, hw = win >> 1;
-    const { ii, dark, stack } = buffers(w, h);
+    // jendela adaptif harus JAUH lebih besar dari kotak penanda (kotak ~2.5% sisi pendek); kalau sebanding, bagian dalam kotak dianggap 'terang' dan kotak jadi bolong => tak terdeteksi di foto resolusi tinggi
+    const win = Math.max(15, Math.round(Math.min(w, h) / 20)) | 1, hw = win >> 1;
+    const { ii, dark, stack, pix } = buffers(w, h);
     for (let y = 0; y < h; y++) {
       let row = 0;
       for (let x = 0; x < w; x++) {
@@ -57,7 +59,7 @@
       stack[sp++] = i; dark[i] = 0;
       while (sp) {
         const p = stack[--sp], px = p % w, py = (p / w) | 0;
-        n++; sx += px; sy += py;
+        pix[n++] = p; sx += px; sy += py;
         if (px < x0) x0 = px; if (px > x1) x1 = px; if (py < y0) y0 = py; if (py > y1) y1 = py;
         if (px > 0 && dark[p - 1]) { dark[p - 1] = 0; stack[sp++] = p - 1; }
         if (px < w - 1 && dark[p + 1]) { dark[p + 1] = 0; stack[sp++] = p + 1; }
@@ -67,6 +69,15 @@
       const bw = x1 - x0 + 1, bh = y1 - y0 + 1;
       if (bw < 6 || bh < 6 || bw > maxSide || bh > maxSide) continue;
       if (n / (bw * bh) < 0.78 || bw / bh < 0.6 || bw / bh > 1.7) continue;
+      // Uji sudut: kotak asli mengisi penuh 4 sudut kotak pembatasnya, sedangkan bubble terisi (bulat) kosong di sudut.
+      // Kepadatan saja tak cukup (bubble hitam ~0.80-0.88 vs kotak ~0.87-0.98) sehingga bubble bisa salah dikira penanda.
+      let cc = 0;
+      const cu = bw * 0.28, cv = bh * 0.28;
+      for (let k = 0; k < n; k++) {
+        const q = pix[k], u = (q % w) - x0, v = ((q / w) | 0) - y0;
+        if ((u < cu || u >= bw - cu) && (v < cv || v >= bh - cv)) cc++;
+      }
+      if (cc / (4 * cu * cv) < CORNER_MIN) continue;
       sq.push({ x: sx / n, y: sy / n, n });
     }
     sq.sort((a, b) => b.n - a.n);
