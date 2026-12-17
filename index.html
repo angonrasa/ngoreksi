@@ -262,13 +262,13 @@ const rosCount = () => Object.keys(ROSTER).length;
 const rosterName = (id) => (id.includes('?') ? '' : ROSTER[String(parseInt(id, 10))] || '');
 const pad5 = (n) => String(n).padStart(5, '0');
 function saveSession() {
-  lsSet(sessKey(), JSON.stringify(SESSION.map((e) => ({ i: e.id, a: e.answers.join(''), f: e.flags.map((x) => FC[x] || 'o').join(''), t: e.t, p: e.p }))));
+  lsSet(sessKey(), JSON.stringify(SESSION.map((e) => ({ i: e.id, a: e.answers.join(''), f: e.flags.map((x) => FC[x] || 'o').join(''), t: e.t, p: e.p, tp: e.tpl }))));
   updListBtn();
 }
 function loadSession() {
   try {
     const v = JSON.parse(localStorage.getItem(sessKey()) || '[]');
-    SESSION = v.map((o) => ({ id: o.i, answers: o.a.split(''), flags: o.f.split('').map((x) => FR[x] || 'ok'), t: o.t, p: o.p }));
+    SESSION = v.map((o) => ({ id: o.i, answers: o.a.split(''), flags: o.f.split('').map((x) => FR[x] || 'ok'), t: o.t, p: o.p, tpl: o.tp }));
   } catch (e) { SESSION = []; }
 }
 function updListBtn() { renderHome(); }
@@ -871,7 +871,8 @@ $('qedit').onclick = (e) => { if (e.target.id === 'qedit') closeQ(); };
 async function editId() {
   const r = last; if (!r) return;
   if (r.unsaved) { if (r.unsaved !== 'pending') msg('Hasil belum disimpan, belum bisa dikoreksi.', true); return; }
-  const v = await askText('Ubah ID siswa', 'Tulis 5 digit angka yang dibulatkan siswa di kotak ID.', r.id.includes('?') ? '' : r.id, 'Simpan', (x) => (x.replace(/\D/g, '').length === 5 ? '' : 'ID harus tepat 5 digit angka.'));
+  const L = r.id.length || 5;   // template zip 5 digit, template smp 10 digit
+  const v = await askText('Ubah ID siswa', 'Tulis ' + L + ' digit angka yang dibulatkan siswa di kotak ID.', r.id.includes('?') ? '' : r.id, 'Simpan', (x) => (x.replace(/\D/g, '').length === L ? '' : 'ID harus tepat ' + L + ' digit angka.'));
   if (v === null) return;
   r.id = v.replace(/\D/g, ''); saveSession(); if (last === r) show();
 }
@@ -1034,7 +1035,7 @@ function analyse(c) {
 }
 // nomor absen/urut maks 3 digit: kolom kosong berurutan di depan dianggap 0, asal sisanya terbaca penuh (??007 -> 00007)
 function fixId(res) {
-  const m = res.id.match(/^(\?{2,4})(\d+)$/);
+  const m = res.id.match(/^(\?+)(\d+)$/);
   if (m) { res.id = '0'.repeat(m[1].length) + m[2]; res.autoZero = true; }
 }
 function show1(c, res) {
@@ -1052,16 +1053,17 @@ function drawPhoto(r) {
   cv.classList.remove('hide');
   if (cv.width !== v.dw || cv.height !== v.dh) { cv.width = v.dw; cv.height = v.dh; }
   ctx.drawImage(v.src, v.sx, v.sy, v.sw, v.sh, 0, 0, v.dw, v.dh);
-  const ring = (y, x, rad, col, lw) => {
-    const [u, w] = OMR.map(v.Hm, x, y);
-    ctx.beginPath(); ctx.arc((u - v.bx) * v.s, (w - v.by) * v.s, rad * v.s, 0, 7); ctx.strokeStyle = col; ctx.lineWidth = Math.max(2, lw * v.s); ctx.stroke();
+  const T = OMR.tplOf(r.tpl);   // template lembar ini (zip / smp); data lama tanpa template = zip
+  const ring = (y, x, rc, col, lw) => {   // rc = radius dalam satuan kanonik lembar, dikonversi ke piksel foto lewat homografi
+    const [u, w] = OMR.map(v.Hm, x, y), [u2, w2] = OMR.map(v.Hm, x + rc, y), pr = Math.hypot(u2 - u, w2 - w) * v.s;
+    ctx.beginPath(); ctx.arc((u - v.bx) * v.s, (w - v.by) * v.s, pr, 0, 7); ctx.strokeStyle = col; ctx.lineWidth = Math.max(2, lw * v.s); ctx.stroke();
   };
   r.answers.forEach((a, i) => {
     if (i >= NQ()) return;
-    const p = OMR.qPos(i + 1), idx = 'ABCDE'.indexOf(a), k = K[i], ki = 'ABCDE'.indexOf(k || '');
-    if (idx >= 0) ring(p.ys[idx], p.x, 9, k ? (a === k ? '#00e676' : '#ff5252') : (okFlag(r.flags[i]) ? '#00e676' : '#ffab00'), 3);
-    else p.ys.forEach((y) => ring(y, p.x, 5, '#ffab00', 3));
-    if (ki >= 0 && a !== k) ring(p.ys[ki], p.x, 12, '#ffffff', 2); // kunci yang benar
+    const P = OMR.qPts(i + 1, T), idx = 'ABCDE'.indexOf(a), k = K[i], ki = 'ABCDE'.indexOf(k || '');
+    if (idx >= 0 && idx < P.length) ring(P[idx][1], P[idx][0], T.R * 0.5, k ? (a === k ? '#00e676' : '#ff5252') : (okFlag(r.flags[i]) ? '#00e676' : '#ffab00'), 3);
+    else P.forEach(([x, y]) => ring(y, x, T.R * 0.28, '#ffab00', 3));
+    if (ki >= 0 && ki < P.length && a !== k) ring(P[ki][1], P[ki][0], T.R * 0.67, '#ffffff', 2); // kunci yang benar
   });
 }
 
